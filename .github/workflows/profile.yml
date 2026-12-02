@@ -211,9 +211,13 @@ jobs:
     - name: Record cache counters
       shell: bash
       run: "ccache --print-stats\nccache -s -v\ndu -sk \"$CCACHE_DIR\" || du -sk .ccache\nprintf 'SOURCE '; git rev-parse HEAD\npython3 - <<'PY'\nimport os,re,json,collections\n\
-        from pathlib import Path\ncounts=collections.Counter()\nfor line in Path(os.environ['CCACHE_LOGFILE']).open(errors='replace'):\n    m=re.search(r'(?:Result\
-        \ key: |Got result key from manifest: )([a-zA-Z0-9]{20,})',line)\n    if m: counts[m[1]]+=1\nprint(\"STUDY_KEY_COUNTS=\"+json.dumps(counts,separators=(',',':')))\n\
-        PY"
+        from pathlib import Path\ncurrent=collections.defaultdict(dict)\ncounts=collections.Counter()\nunresolved=0\npath=Path(os.environ['CCACHE_LOGFILE'])\nfor\
+        \ line in path.open(errors='replace') if path.exists() else []:\n    m=re.search(r'\\s(\\d+)\\s*\\] (.*)',line)\n    if not m:continue\n    pid,msg=m.groups()\n\
+        \    state=current[pid]\n    if msg.startswith('Command line: '):\n        state.clear()\n    if msg.startswith('Source file: '):\n        state['source']=msg.split(':\
+        \ ',1)[1]\n    if msg.startswith('Result key: '):\n        state['key']=msg.split()[-1]\n    disk=re.match(r'(?:Stored|Retrieved) ([a-z0-9]+) (?:in|from)\
+        \ (?:primary|local) storage \\(.*R\\)',msg)\n    if disk:state['key']=disk[1]\n    if msg in ('Result: cache_miss','Result: direct_cache_hit','Result: preprocessed_cache_hit'):\n\
+        \        if 'key' in state:\n            counts[state['key']]+=1\n            print('STUDY_LOOKUP='+json.dumps([state['key'],state.get('source'),msg[8:]],separators=(',',':')))\n\
+        \        else:unresolved+=1\nprint('STUDY_UNRESOLVED='+str(unresolved))\nprint('STUDY_KEY_COUNTS='+json.dumps(counts,separators=(',',':')))\nPY"
       if: always()
     - name: Clean Conan cache before backup
       shell: bash
