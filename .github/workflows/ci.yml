@@ -1,0 +1,256 @@
+# The MIT License (MIT)
+#
+# Copyright (c) 2018 Mateusz Pusz
+#
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights
+# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+# copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be included in all
+# copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+# SOFTWARE.
+
+name: Linux Conan matrix
+run-name: ${{ inputs.phase }} ${{ inputs.policy }} ${{ inputs.seed }}
+'on':
+  workflow_dispatch:
+    inputs:
+      phase:
+        type: choice
+        options:
+        - cold
+        - warm
+        required: true
+      policy:
+        type: choice
+        options:
+        - stock
+        - finish
+        required: true
+      seed:
+        description: Cold stock run ID for warm replays
+        required: false
+        type: string
+        default: none
+env:
+  CHANNEL: testing
+permissions:
+  contents: read
+jobs:
+  generate-matrix:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.load.outputs.matrix }}
+    steps:
+    - uses: actions/checkout@v5
+    - id: load
+      run: echo "matrix=$(jq -c . matrix-46895172595.json)" >> "$GITHUB_OUTPUT"
+  build:
+    name: ${{ matrix.slot }} ${{ matrix.config-summary-str }}
+    runs-on: ${{ matrix.toolchain.os }}
+    timeout-minutes: 120
+    needs: generate-matrix
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{fromJson(needs.generate-matrix.outputs.matrix)}}
+      max-parallel: 16
+    env:
+      CC: ${{ matrix.toolchain.compiler.cc }}
+      CXX: ${{ matrix.toolchain.compiler.cxx }}
+    steps:
+    - uses: actions/checkout@v5
+      with:
+        repository: mpusz/mp-units
+        ref: e452b02bbc351c2bf9e965ab666ff55f44f60522
+        persist-credentials: false
+    - name: Restore pinned Conan dependencies
+      uses: actions/cache/restore@v5
+      if: ${{ inputs.phase == 'warm' }}
+      with:
+        path: ~/.conan2/p
+        key: deps-${{ inputs.seed }}-${{ matrix.donor }}
+    - uses: hendrikmuhs/ccache-action@v1.2.22
+      if: runner.os == 'Linux'
+      with:
+        key: ${{ github.run_id }}-${{ matrix.slot }}
+        max-size: 50M
+        verbose: 1
+        restore: ${{ inputs.phase == 'warm' }}
+        restore-keys: ${{ inputs.seed }}-${{ matrix.donor }}
+    - name: Apply finite-batch admission
+      shell: bash
+      run: 'ccache -p | grep -E ''max_size|cache_dir|read_only''
+
+        ccache -z
+
+        lscpu | grep -E ''CPU\(s\)|Core\(s\) per socket|Socket\(s\)|Model name''
+
+        if [[ "$POLICY" == finish ]]; then echo ''CCACHE_READONLY=true'' >> "$GITHUB_ENV"; fi'
+      env:
+        POLICY: ${{ inputs.policy }}
+    - name: Install gcc-${{ matrix.toolchain.compiler.version }}
+      if: matrix.toolchain.compiler.type == 'GCC'
+      timeout-minutes: 15
+      shell: bash
+      run: "if [[ \"${{ matrix.toolchain.compiler.version }}\" -ge 15 ]]; then\n  # Ubuntu 24.04 packages GCC up to 14 and the toolchain PPA only GCC 16 snapshots,\
+        \ so\n  # the released compilers come from Homebrew. The arm64 runner image lacks Homebrew.\n  BREW=/home/linuxbrew/.linuxbrew/bin/brew\n  [[ -x $BREW ]]\
+        \ || NONINTERACTIVE=1 bash -c \"$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)\"\n  FORMULA=gcc@${{ matrix.toolchain.compiler.version\
+        \ }}\n  $BREW info --formula $FORMULA &>/dev/null || FORMULA=gcc  # the newest GCC is unversioned\n  # GCC 16 emits `.base64`, which Ubuntu 24.04's binutils\
+        \ 2.42 cannot assemble.\n  $BREW install $FORMULA binutils\n  echo \"$($BREW --prefix binutils)/bin\" >> \"$GITHUB_PATH\"\nelse\n  sudo apt install -y g++-${{\
+        \ matrix.toolchain.compiler.version }}\nfi\n\"$CXX\" --version  # fails if Homebrew's newest GCC is no longer this version\n"
+    - name: Install Clang with apt
+      if: matrix.toolchain.compiler.type == 'CLANG' && !startsWith(matrix.toolchain.os, 'macos')
+      timeout-minutes: 15
+      shell: bash
+      run: '# llvm.sh runs `apt update`, which fails when any source does, and packages.microsoft.com
+
+        # has returned 403. Nothing here needs that source.
+
+        grep -l packages.microsoft.com /etc/apt/sources.list.d/* 2>/dev/null | xargs -r sudo rm -f
+
+        wget https://apt.llvm.org/llvm.sh
+
+        chmod +x llvm.sh
+
+        sudo ./llvm.sh ${{ matrix.toolchain.compiler.version }}
+
+        sudo apt install -y clang-tools-${{ matrix.toolchain.compiler.version }}
+
+        '
+    - name: Install Clang using homebrew
+      if: matrix.toolchain.compiler.type == 'CLANG' && startsWith(matrix.toolchain.os, 'macos')
+      timeout-minutes: 15
+      shell: bash
+      run: 'FORMULA=$(basename "$(dirname "$(dirname "$CXX")")")  # llvm@N, or llvm for the newest
+
+        brew install $FORMULA
+
+        brew link --force --overwrite $FORMULA
+
+        "$CXX" --version | grep -q "clang version ${{ matrix.toolchain.compiler.version }}\." || { "$CXX" --version; exit 1; }
+
+        '
+    - name: Install Libc++
+      if: matrix.toolchain.compiler.type == 'CLANG' && matrix.toolchain.lib == 'libc++' && !startsWith(matrix.toolchain.os, 'macos')
+      timeout-minutes: 15
+      shell: bash
+      run: 'sudo apt install -y libc++-${{ matrix.toolchain.compiler.version }}-dev libc++abi-${{ matrix.toolchain.compiler.version }}-dev libunwind-${{ matrix.toolchain.compiler.version
+        }}-dev
+
+        '
+    - name: Fix libc++ std.cppm path for CMake
+      if: matrix.toolchain.compiler.type == 'CLANG' && matrix.toolchain.lib == 'libc++' && !startsWith(matrix.toolchain.os, 'macos')
+      shell: bash
+      run: 'sudo mkdir -p /lib/share
+
+        sudo ln -sfn /usr/lib/llvm-${{ matrix.toolchain.compiler.version }}/share/libc++ /lib/share/libc++
+
+        '
+    - name: Select Xcode version
+      if: matrix.toolchain.compiler.type == 'APPLE_CLANG'
+      shell: bash
+      run: 'sudo xcode-select -s /Applications/Xcode_${{ matrix.toolchain.compiler.xcode_version }}.app && /usr/bin/xcodebuild -version
+
+        '
+    - name: Set up Python
+      uses: actions/setup-python@v6
+      with:
+        python-version: 3.x
+    - name: Install Ninja
+      shell: bash
+      run: 'pip install -U ninja
+
+        '
+    - name: Install Conan
+      shell: bash
+      run: pip install 'conan==2.35.0'
+    - name: Configure Conan
+      shell: bash
+      run: 'conan profile detect --force
+
+        # Conan 2.32 does not know Clang 23 yet; this appends it to its settings list.
+
+        cp .github/conan/settings_user.yml "$(conan config home)/"
+
+        conan profile show -pr default
+
+        '
+    - name: Install Conan dependencies
+      shell: bash
+      run: "bash .github/scripts/retry_on_checksum.sh \\\nconan install . -b missing ${{ matrix.conan-settings }} \\\n                -c tools.cmake.cmaketoolchain:generator=\"\
+        Ninja Multi-Config\" -c user.mp-units.build:all=True \\\n                ${{ matrix.conan-args }}\n"
+    - name: Print tool versions
+      if: matrix.toolchain.compiler.type == 'MSVC'
+      shell: cmd
+      run: 'call build\generators\conanbuild.bat
+
+        cl 2>&1
+
+        cmake --version 2>&1
+
+        ninja --version 2>&1
+
+        conan --version
+
+        python --version
+
+        '
+    - name: Print tool versions
+      if: matrix.toolchain.compiler.type != 'MSVC'
+      shell: bash
+      run: 'source build/generators/conanbuild.sh
+
+        ${CXX} --version 2>&1 || true
+
+        cmake --version 2>&1 || true
+
+        ninja --version 2>&1 || true
+
+        conan --version
+
+        python3 --version
+
+        '
+    - name: Create Conan package
+      shell: bash
+      run: "conan create . --user mpusz --channel ${CHANNEL} --lockfile-out=package.lock \\\n               -b mp-units/* -b missing ${{ matrix.conan-settings }}\
+        \ \\\n               -c tools.cmake.cmaketoolchain:generator=\"Ninja Multi-Config\" -c user.mp-units.build:all=True \\\n               ${{ matrix.conan-args\
+        \ }}\n"
+    - name: Record cache counters
+      shell: bash
+      run: 'ccache --print-stats
+
+        ccache -s -v
+
+        du -sk "$CCACHE_DIR" || du -sk .ccache
+
+        printf ''SOURCE ''; git rev-parse HEAD'
+      if: always()
+    - name: Clean Conan cache before backup
+      shell: bash
+      run: 'conan remove mp-units --confirm
+
+        conan remove *#~latest --confirm
+
+        conan remove *:*#~latest --confirm
+
+        conan cache clean "*" -s -b -d
+
+        '
+    - name: Freeze dependency seed
+      uses: actions/cache/save@v5
+      if: ${{ inputs.phase == 'cold' && inputs.policy == 'stock' && matrix.slot == matrix.donor }}
+      with:
+        path: ~/.conan2/p
+        key: deps-${{ github.run_id }}-${{ matrix.slot }}

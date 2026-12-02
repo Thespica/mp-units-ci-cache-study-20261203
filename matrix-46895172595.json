@@ -1,0 +1,1352 @@
+[
+  {
+    "toolchain": {
+      "name": "Clang-16 (x86-64)",
+      "os": "ubuntu-22.04",
+      "compiler": {
+        "type": "CLANG",
+        "version": 16,
+        "cc": "clang-16",
+        "cxx": "clang++-16",
+        "xcode_version": null
+      },
+      "lib": "libc++"
+    },
+    "std": 20,
+    "build_type": "Debug",
+    "formatting": "fmtlib",
+    "cxx_modules": "False",
+    "import_std": "False",
+    "std_format": "False",
+    "no_crtp": "False",
+    "contracts": "gsl-lite",
+    "freestanding": "False",
+    "config-summary-str": "Clang-16 (x86-64) C++20 fmtlib modules=no import_std=no no_crtp=no gsl-lite Debug",
+    "conan-settings": "-s compiler=clang -s compiler.version=16 -s compiler.cppstd=20 -s build_type=Debug -s compiler.libcxx=libc++",
+    "conan-build-folder": "clang-16-20",
+    "conan-args": "-c 'tools.build:compiler_executables={\"c\": \"clang-16\", \"cpp\": \"clang++-16\"}' -o '&:cxx_modules=False' -o '&:import_std=False' -o '&:std_format=False' -o '&:no_crtp=False' -o '&:contracts=gsl-lite' -o '&:freestanding=False'",
+    "slot": "r00",
+    "key": "ubuntu-22.04-fmtlib-gsl-lite-CLANG-libc++-Debug-16-20",
+    "donor": "r00"
+  },
+  {
+    "toolchain": {
+      "name": "GCC-12",
+      "os": "ubuntu-24.04",
+      "compiler": {
+        "type": "GCC",
+        "version": 12,
+        "cc": "gcc-12",
+        "cxx": "g++-12",
+        "xcode_version": null
+      },
+      "lib": null
+    },
+    "std": 20,
+    "build_type": "Debug",
+    "formatting": "fmtlib",
+    "cxx_modules": "False",
+    "import_std": "False",
+    "std_format": "False",
+    "no_crtp": "False",
+    "contracts": "gsl-lite",
+    "freestanding": "False",
+    "config-summary-str": "GCC-12 C++20 fmtlib modules=no import_std=no no_crtp=no gsl-lite Debug",
+    "conan-settings": "-s compiler=gcc -s compiler.version=12 -s compiler.cppstd=20 -s build_type=Debug",
+    "conan-build-folder": "gcc-12-20",
+    "conan-args": "-c 'tools.build:compiler_executables={\"c\": \"gcc-12\", \"cpp\": \"g++-12\"}' -o '&:cxx_modules=False' -o '&:import_std=False' -o '&:std_format=False' -o '&:no_crtp=False' -o '&:contracts=gsl-lite' -o '&:freestanding=False'",
+    "slot": "r01",
+    "key": "ubuntu-24.04-fmtlib-gsl-lite-GCC--Debug-12-20",
+    "donor": "r01"
+  },
+  {
+    "toolchain": {
+      "name": "GCC-12",
+      "os": "ubuntu-24.04",
+      "compiler": {
+        "type": "GCC",
+        "version": 12,
+        "cc": "gcc-12",
+        "cxx": "g++-12",
+        "xcode_version": null
+      },
+      "lib": null
+    },
+    "std": 23,
+    "build_type": "Debug",
+    "formatting": "fmtlib",
+    "cxx_modules": "False",
+    "import_std": "False",
+    "std_format": "False",
+    "no_crtp": "False",
+    "contracts": "gsl-lite",
+    "freestanding": "False",
+    "config-summary-str": "GCC-12 C++23 fmtlib modules=no import_std=no no_crtp=no gsl-lite Debug",
+    "conan-settings": "-s compiler=gcc -s compiler.version=12 -s compiler.cppstd=23 -s build_type=Debug",
+    "conan-build-folder": "gcc-12-23",
+    "conan-args": "-c 'tools.build:compiler_executables={\"c\": \"gcc-12\", \"cpp\": \"g++-12\"}' -o '&:cxx_modules=False' -o '&:import_std=False' -o '&:std_format=False' -o '&:no_crtp=False' -o '&:contracts=gsl-lite' -o '&:freestanding=False'",
+    "slot": "r02",
+    "key": "ubuntu-24.04-fmtlib-gsl-lite-GCC--Debug-12-23",
+    "donor": "r02"
+  },
+  {
+    "toolchain": {
+      "name": "Clang-16 (x86-64)",
+      "os": "ubuntu-22.04",
+      "compiler": {
+        "type": "CLANG",
+        "version": 16,
+        "cc": "clang-16",
+        "cxx": "clang++-16",
+        "xcode_version": null
+      },
+      "lib": "libc++"
+    },
+    "std": 23,
+    "build_type": "Debug",
+    "formatting": "fmtlib",
+    "cxx_modules": "False",
+    "import_std": "False",
+    "std_format": "False",
+    "no_crtp": "False",
+    "contracts": "ms-gsl",
+    "freestanding": "False",
+    "config-summary-str": "Clang-16 (x86-64) C++23 fmtlib modules=no import_std=no no_crtp=no ms-gsl Debug",
+    "conan-settings": "-s compiler=clang -s compiler.version=16 -s compiler.cppstd=23 -s build_type=Debug -s compiler.libcxx=libc++",
+    "conan-build-folder": "clang-16-23",
+    "conan-args": "-c 'tools.build:compiler_executables={\"c\": \"clang-16\", \"cpp\": \"clang++-16\"}' -o '&:cxx_modules=False' -o '&:import_std=False' -o '&:std_format=False' -o '&:no_crtp=False' -o '&:contracts=ms-gsl' -o '&:freestanding=False'",
+    "slot": "r03",
+    "key": "ubuntu-22.04-fmtlib-ms-gsl-CLANG-libc++-Debug-16-23",
+    "donor": "r03"
+  },
+  {
+    "toolchain": {
+      "name": "GCC-16 (arm64)",
+      "os": "ubuntu-24.04-arm",
+      "compiler": {
+        "type": "GCC",
+        "version": 16,
+        "cc": "/home/linuxbrew/.linuxbrew/bin/gcc-16",
+        "cxx": "/home/linuxbrew/.linuxbrew/bin/g++-16",
+        "xcode_version": null
+      },
+      "lib": null
+    },
+    "std": 26,
+    "build_type": "Debug",
+    "formatting": "fmtlib",
+    "cxx_modules": "False",
+    "import_std": "False",
+    "std_format": "False",
+    "no_crtp": "False",
+    "contracts": "std",
+    "freestanding": "False",
+    "config-summary-str": "GCC-16 (arm64) C++26 fmtlib modules=no import_std=no no_crtp=no std Debug",
+    "conan-settings": "-s compiler=gcc -s compiler.version=16 -s compiler.cppstd=26 -s build_type=Debug",
+    "conan-build-folder": "gcc-16-26",
+    "conan-args": "-c 'tools.build:compiler_executables={\"c\": \"/home/linuxbrew/.linuxbrew/bin/gcc-16\", \"cpp\": \"/home/linuxbrew/.linuxbrew/bin/g++-16\"}' -o '&:cxx_modules=False' -o '&:import_std=False' -o '&:std_format=False' -o '&:no_crtp=False' -o '&:contracts=std' -o '&:freestanding=False'",
+    "slot": "r04",
+    "key": "ubuntu-24.04-arm-fmtlib-std-GCC--Debug-16-26",
+    "donor": "r04"
+  },
+  {
+    "toolchain": {
+      "name": "GCC-15",
+      "os": "ubuntu-24.04",
+      "compiler": {
+        "type": "GCC",
+        "version": 15,
+        "cc": "/home/linuxbrew/.linuxbrew/bin/gcc-15",
+        "cxx": "/home/linuxbrew/.linuxbrew/bin/g++-15",
+        "xcode_version": null
+      },
+      "lib": null
+    },
+    "std": 23,
+    "build_type": "Release",
+    "formatting": "fmtlib",
+    "cxx_modules": "False",
+    "import_std": "False",
+    "std_format": "False",
+    "no_crtp": "True",
+    "contracts": "gsl-lite",
+    "freestanding": "False",
+    "config-summary-str": "GCC-15 C++23 fmtlib modules=no import_std=no no_crtp=yes gsl-lite Release",
+    "conan-settings": "-s compiler=gcc -s compiler.version=15 -s compiler.cppstd=23 -s build_type=Release",
+    "conan-build-folder": "gcc-15-23",
+    "conan-args": "-c 'tools.build:compiler_executables={\"c\": \"/home/linuxbrew/.linuxbrew/bin/gcc-15\", \"cpp\": \"/home/linuxbrew/.linuxbrew/bin/g++-15\"}' -o '&:cxx_modules=False' -o '&:import_std=False' -o '&:std_format=False' -o '&:no_crtp=True' -o '&:contracts=gsl-lite' -o '&:freestanding=False'",
+    "slot": "r05",
+    "key": "ubuntu-24.04-fmtlib-gsl-lite-GCC--Release-15-23",
+    "donor": "r05"
+  },
+  {
+    "toolchain": {
+      "name": "GCC-14",
+      "os": "ubuntu-24.04",
+      "compiler": {
+        "type": "GCC",
+        "version": 14,
+        "cc": "gcc-14",
+        "cxx": "g++-14",
+        "xcode_version": null
+      },
+      "lib": null
+    },
+    "std": 23,
+    "build_type": "Release",
+    "formatting": "fmtlib",
+    "cxx_modules": "False",
+    "import_std": "False",
+    "std_format": "False",
+    "no_crtp": "True",
+    "contracts": "none",
+    "freestanding": "False",
+    "config-summary-str": "GCC-14 C++23 fmtlib modules=no import_std=no no_crtp=yes none Release",
+    "conan-settings": "-s compiler=gcc -s compiler.version=14 -s compiler.cppstd=23 -s build_type=Release",
+    "conan-build-folder": "gcc-14-23",
+    "conan-args": "-c 'tools.build:compiler_executables={\"c\": \"gcc-14\", \"cpp\": \"g++-14\"}' -o '&:cxx_modules=False' -o '&:import_std=False' -o '&:std_format=False' -o '&:no_crtp=True' -o '&:contracts=none' -o '&:freestanding=False'",
+    "slot": "r06",
+    "key": "ubuntu-24.04-fmtlib-none-GCC--Release-14-23",
+    "donor": "r06"
+  },
+  {
+    "toolchain": {
+      "name": "GCC-16",
+      "os": "ubuntu-24.04",
+      "compiler": {
+        "type": "GCC",
+        "version": 16,
+        "cc": "/home/linuxbrew/.linuxbrew/bin/gcc-16",
+        "cxx": "/home/linuxbrew/.linuxbrew/bin/g++-16",
+        "xcode_version": null
+      },
+      "lib": null
+    },
+    "std": 23,
+    "build_type": "Debug",
+    "formatting": "fmtlib",
+    "cxx_modules": "False",
+    "import_std": "False",
+    "std_format": "False",
+    "no_crtp": "True",
+    "contracts": "none",
+    "freestanding": "False",
+    "config-summary-str": "GCC-16 C++23 fmtlib modules=no import_std=no no_crtp=yes none Debug",
+    "conan-settings": "-s compiler=gcc -s compiler.version=16 -s compiler.cppstd=23 -s build_type=Debug",
+    "conan-build-folder": "gcc-16-23",
+    "conan-args": "-c 'tools.build:compiler_executables={\"c\": \"/home/linuxbrew/.linuxbrew/bin/gcc-16\", \"cpp\": \"/home/linuxbrew/.linuxbrew/bin/g++-16\"}' -o '&:cxx_modules=False' -o '&:import_std=False' -o '&:std_format=False' -o '&:no_crtp=True' -o '&:contracts=none' -o '&:freestanding=False'",
+    "slot": "r07",
+    "key": "ubuntu-24.04-fmtlib-none-GCC--Debug-16-23",
+    "donor": "r07"
+  },
+  {
+    "toolchain": {
+      "name": "GCC-16",
+      "os": "ubuntu-24.04",
+      "compiler": {
+        "type": "GCC",
+        "version": 16,
+        "cc": "/home/linuxbrew/.linuxbrew/bin/gcc-16",
+        "cxx": "/home/linuxbrew/.linuxbrew/bin/g++-16",
+        "xcode_version": null
+      },
+      "lib": null
+    },
+    "std": 26,
+    "build_type": "Release",
+    "formatting": "fmtlib",
+    "cxx_modules": "False",
+    "import_std": "False",
+    "std_format": "False",
+    "no_crtp": "True",
+    "contracts": "std",
+    "freestanding": "False",
+    "config-summary-str": "GCC-16 C++26 fmtlib modules=no import_std=no no_crtp=yes std Release",
+    "conan-settings": "-s compiler=gcc -s compiler.version=16 -s compiler.cppstd=26 -s build_type=Release",
+    "conan-build-folder": "gcc-16-26",
+    "conan-args": "-c 'tools.build:compiler_executables={\"c\": \"/home/linuxbrew/.linuxbrew/bin/gcc-16\", \"cpp\": \"/home/linuxbrew/.linuxbrew/bin/g++-16\"}' -o '&:cxx_modules=False' -o '&:import_std=False' -o '&:std_format=False' -o '&:no_crtp=True' -o '&:contracts=std' -o '&:freestanding=False'",
+    "slot": "r08",
+    "key": "ubuntu-24.04-fmtlib-std-GCC--Release-16-26",
+    "donor": "r08"
+  },
+  {
+    "toolchain": {
+      "name": "Clang-17 (x86-64)",
+      "os": "ubuntu-24.04",
+      "compiler": {
+        "type": "CLANG",
+        "version": 17,
+        "cc": "clang-17",
+        "cxx": "clang++-17",
+        "xcode_version": null
+      },
+      "lib": "libc++"
+    },
+    "std": 20,
+    "build_type": "Debug",
+    "formatting": "std::format",
+    "cxx_modules": "False",
+    "import_std": "False",
+    "std_format": "True",
+    "no_crtp": "False",
+    "contracts": "gsl-lite",
+    "freestanding": "False",
+    "config-summary-str": "Clang-17 (x86-64) C++20 std::format modules=no import_std=no no_crtp=no gsl-lite Debug",
+    "conan-settings": "-s compiler=clang -s compiler.version=17 -s compiler.cppstd=20 -s build_type=Debug -s compiler.libcxx=libc++",
+    "conan-build-folder": "clang-17-20",
+    "conan-args": "-c 'tools.build:compiler_executables={\"c\": \"clang-17\", \"cpp\": \"clang++-17\"}' -o '&:cxx_modules=False' -o '&:import_std=False' -o '&:std_format=True' -o '&:no_crtp=False' -o '&:contracts=gsl-lite' -o '&:freestanding=False'",
+    "slot": "r09",
+    "key": "ubuntu-24.04-std::format-gsl-lite-CLANG-libc++-Debug-17-20",
+    "donor": "r09"
+  },
+  {
+    "toolchain": {
+      "name": "Clang-18 (x86-64)",
+      "os": "ubuntu-24.04",
+      "compiler": {
+        "type": "CLANG",
+        "version": 18,
+        "cc": "clang-18",
+        "cxx": "clang++-18",
+        "xcode_version": null
+      },
+      "lib": "libc++"
+    },
+    "std": 20,
+    "build_type": "Debug",
+    "formatting": "std::format",
+    "cxx_modules": "False",
+    "import_std": "False",
+    "std_format": "True",
+    "no_crtp": "False",
+    "contracts": "gsl-lite",
+    "freestanding": "False",
+    "config-summary-str": "Clang-18 (x86-64) C++20 std::format modules=no import_std=no no_crtp=no gsl-lite Debug",
+    "conan-settings": "-s compiler=clang -s compiler.version=18 -s compiler.cppstd=20 -s build_type=Debug -s compiler.libcxx=libc++",
+    "conan-build-folder": "clang-18-20",
+    "conan-args": "-c 'tools.build:compiler_executables={\"c\": \"clang-18\", \"cpp\": \"clang++-18\"}' -o '&:cxx_modules=False' -o '&:import_std=False' -o '&:std_format=True' -o '&:no_crtp=False' -o '&:contracts=gsl-lite' -o '&:freestanding=False'",
+    "slot": "r10",
+    "key": "ubuntu-24.04-std::format-gsl-lite-CLANG-libc++-Debug-18-20",
+    "donor": "r10"
+  },
+  {
+    "toolchain": {
+      "name": "Clang-20 (x86-64)",
+      "os": "ubuntu-24.04",
+      "compiler": {
+        "type": "CLANG",
+        "version": 20,
+        "cc": "clang-20",
+        "cxx": "clang++-20",
+        "xcode_version": null
+      },
+      "lib": "libc++"
+    },
+    "std": 20,
+    "build_type": "Debug",
+    "formatting": "std::format",
+    "cxx_modules": "False",
+    "import_std": "False",
+    "std_format": "True",
+    "no_crtp": "False",
+    "contracts": "gsl-lite",
+    "freestanding": "False",
+    "config-summary-str": "Clang-20 (x86-64) C++20 std::format modules=no import_std=no no_crtp=no gsl-lite Debug",
+    "conan-settings": "-s compiler=clang -s compiler.version=20 -s compiler.cppstd=20 -s build_type=Debug -s compiler.libcxx=libc++",
+    "conan-build-folder": "clang-20-20",
+    "conan-args": "-c 'tools.build:compiler_executables={\"c\": \"clang-20\", \"cpp\": \"clang++-20\"}' -o '&:cxx_modules=False' -o '&:import_std=False' -o '&:std_format=True' -o '&:no_crtp=False' -o '&:contracts=gsl-lite' -o '&:freestanding=False'",
+    "slot": "r11",
+    "key": "ubuntu-24.04-std::format-gsl-lite-CLANG-libc++-Debug-20-20",
+    "donor": "r11"
+  },
+  {
+    "toolchain": {
+      "name": "Clang-21 (x86-64)",
+      "os": "ubuntu-24.04",
+      "compiler": {
+        "type": "CLANG",
+        "version": 21,
+        "cc": "clang-21",
+        "cxx": "clang++-21",
+        "xcode_version": null
+      },
+      "lib": "libc++"
+    },
+    "std": 20,
+    "build_type": "Debug",
+    "formatting": "std::format",
+    "cxx_modules": "False",
+    "import_std": "False",
+    "std_format": "True",
+    "no_crtp": "False",
+    "contracts": "gsl-lite",
+    "freestanding": "False",
+    "config-summary-str": "Clang-21 (x86-64) C++20 std::format modules=no import_std=no no_crtp=no gsl-lite Debug",
+    "conan-settings": "-s compiler=clang -s compiler.version=21 -s compiler.cppstd=20 -s build_type=Debug -s compiler.libcxx=libc++",
+    "conan-build-folder": "clang-21-20",
+    "conan-args": "-c 'tools.build:compiler_executables={\"c\": \"clang-21\", \"cpp\": \"clang++-21\"}' -o '&:cxx_modules=False' -o '&:import_std=False' -o '&:std_format=True' -o '&:no_crtp=False' -o '&:contracts=gsl-lite' -o '&:freestanding=False'",
+    "slot": "r12",
+    "key": "ubuntu-24.04-std::format-gsl-lite-CLANG-libc++-Debug-21-20",
+    "donor": "r12"
+  },
+  {
+    "toolchain": {
+      "name": "Clang-23 (arm64)",
+      "os": "ubuntu-24.04-arm",
+      "compiler": {
+        "type": "CLANG",
+        "version": 23,
+        "cc": "clang-23",
+        "cxx": "clang++-23",
+        "xcode_version": null
+      },
+      "lib": "libc++"
+    },
+    "std": 20,
+    "build_type": "Debug",
+    "formatting": "std::format",
+    "cxx_modules": "False",
+    "import_std": "False",
+    "std_format": "True",
+    "no_crtp": "False",
+    "contracts": "gsl-lite",
+    "freestanding": "False",
+    "config-summary-str": "Clang-23 (arm64) C++20 std::format modules=no import_std=no no_crtp=no gsl-lite Debug",
+    "conan-settings": "-s compiler=clang -s compiler.version=23 -s compiler.cppstd=20 -s build_type=Debug -s compiler.libcxx=libc++",
+    "conan-build-folder": "clang-23-20",
+    "conan-args": "-c 'tools.build:compiler_executables={\"c\": \"clang-23\", \"cpp\": \"clang++-23\"}' -o '&:cxx_modules=False' -o '&:import_std=False' -o '&:std_format=True' -o '&:no_crtp=False' -o '&:contracts=gsl-lite' -o '&:freestanding=False'",
+    "slot": "r13",
+    "key": "ubuntu-24.04-arm-std::format-gsl-lite-CLANG-libc++-Debug-23-20",
+    "donor": "r13"
+  },
+  {
+    "toolchain": {
+      "name": "Clang-23 (x86-64)",
+      "os": "ubuntu-24.04",
+      "compiler": {
+        "type": "CLANG",
+        "version": 23,
+        "cc": "clang-23",
+        "cxx": "clang++-23",
+        "xcode_version": null
+      },
+      "lib": "libc++"
+    },
+    "std": 20,
+    "build_type": "Debug",
+    "formatting": "std::format",
+    "cxx_modules": "False",
+    "import_std": "False",
+    "std_format": "True",
+    "no_crtp": "False",
+    "contracts": "gsl-lite",
+    "freestanding": "False",
+    "config-summary-str": "Clang-23 (x86-64) C++20 std::format modules=no import_std=no no_crtp=no gsl-lite Debug",
+    "conan-settings": "-s compiler=clang -s compiler.version=23 -s compiler.cppstd=20 -s build_type=Debug -s compiler.libcxx=libc++",
+    "conan-build-folder": "clang-23-20",
+    "conan-args": "-c 'tools.build:compiler_executables={\"c\": \"clang-23\", \"cpp\": \"clang++-23\"}' -o '&:cxx_modules=False' -o '&:import_std=False' -o '&:std_format=True' -o '&:no_crtp=False' -o '&:contracts=gsl-lite' -o '&:freestanding=False'",
+    "slot": "r14",
+    "key": "ubuntu-24.04-std::format-gsl-lite-CLANG-libc++-Debug-23-20",
+    "donor": "r14"
+  },
+  {
+    "toolchain": {
+      "name": "GCC-13",
+      "os": "ubuntu-24.04",
+      "compiler": {
+        "type": "GCC",
+        "version": 13,
+        "cc": "gcc-13",
+        "cxx": "g++-13",
+        "xcode_version": null
+      },
+      "lib": null
+    },
+    "std": 20,
+    "build_type": "Debug",
+    "formatting": "std::format",
+    "cxx_modules": "False",
+    "import_std": "False",
+    "std_format": "True",
+    "no_crtp": "False",
+    "contracts": "gsl-lite",
+    "freestanding": "False",
+    "config-summary-str": "GCC-13 C++20 std::format modules=no import_std=no no_crtp=no gsl-lite Debug",
+    "conan-settings": "-s compiler=gcc -s compiler.version=13 -s compiler.cppstd=20 -s build_type=Debug",
+    "conan-build-folder": "gcc-13-20",
+    "conan-args": "-c 'tools.build:compiler_executables={\"c\": \"gcc-13\", \"cpp\": \"g++-13\"}' -o '&:cxx_modules=False' -o '&:import_std=False' -o '&:std_format=True' -o '&:no_crtp=False' -o '&:contracts=gsl-lite' -o '&:freestanding=False'",
+    "slot": "r15",
+    "key": "ubuntu-24.04-std::format-gsl-lite-GCC--Debug-13-20",
+    "donor": "r15"
+  },
+  {
+    "toolchain": {
+      "name": "GCC-14",
+      "os": "ubuntu-24.04",
+      "compiler": {
+        "type": "GCC",
+        "version": 14,
+        "cc": "gcc-14",
+        "cxx": "g++-14",
+        "xcode_version": null
+      },
+      "lib": null
+    },
+    "std": 20,
+    "build_type": "Debug",
+    "formatting": "std::format",
+    "cxx_modules": "False",
+    "import_std": "False",
+    "std_format": "True",
+    "no_crtp": "False",
+    "contracts": "gsl-lite",
+    "freestanding": "False",
+    "config-summary-str": "GCC-14 C++20 std::format modules=no import_std=no no_crtp=no gsl-lite Debug",
+    "conan-settings": "-s compiler=gcc -s compiler.version=14 -s compiler.cppstd=20 -s build_type=Debug",
+    "conan-build-folder": "gcc-14-20",
+    "conan-args": "-c 'tools.build:compiler_executables={\"c\": \"gcc-14\", \"cpp\": \"g++-14\"}' -o '&:cxx_modules=False' -o '&:import_std=False' -o '&:std_format=True' -o '&:no_crtp=False' -o '&:contracts=gsl-lite' -o '&:freestanding=False'",
+    "slot": "r16",
+    "key": "ubuntu-24.04-std::format-gsl-lite-GCC--Debug-14-20",
+    "donor": "r16"
+  },
+  {
+    "toolchain": {
+      "name": "GCC-15",
+      "os": "ubuntu-24.04",
+      "compiler": {
+        "type": "GCC",
+        "version": 15,
+        "cc": "/home/linuxbrew/.linuxbrew/bin/gcc-15",
+        "cxx": "/home/linuxbrew/.linuxbrew/bin/g++-15",
+        "xcode_version": null
+      },
+      "lib": null
+    },
+    "std": 20,
+    "build_type": "Debug",
+    "formatting": "std::format",
+    "cxx_modules": "False",
+    "import_std": "False",
+    "std_format": "True",
+    "no_crtp": "False",
+    "contracts": "gsl-lite",
+    "freestanding": "False",
+    "config-summary-str": "GCC-15 C++20 std::format modules=no import_std=no no_crtp=no gsl-lite Debug",
+    "conan-settings": "-s compiler=gcc -s compiler.version=15 -s compiler.cppstd=20 -s build_type=Debug",
+    "conan-build-folder": "gcc-15-20",
+    "conan-args": "-c 'tools.build:compiler_executables={\"c\": \"/home/linuxbrew/.linuxbrew/bin/gcc-15\", \"cpp\": \"/home/linuxbrew/.linuxbrew/bin/g++-15\"}' -o '&:cxx_modules=False' -o '&:import_std=False' -o '&:std_format=True' -o '&:no_crtp=False' -o '&:contracts=gsl-lite' -o '&:freestanding=False'",
+    "slot": "r17",
+    "key": "ubuntu-24.04-std::format-gsl-lite-GCC--Debug-15-20",
+    "donor": "r17"
+  },
+  {
+    "toolchain": {
+      "name": "GCC-16",
+      "os": "ubuntu-24.04",
+      "compiler": {
+        "type": "GCC",
+        "version": 16,
+        "cc": "/home/linuxbrew/.linuxbrew/bin/gcc-16",
+        "cxx": "/home/linuxbrew/.linuxbrew/bin/g++-16",
+        "xcode_version": null
+      },
+      "lib": null
+    },
+    "std": 20,
+    "build_type": "Debug",
+    "formatting": "std::format",
+    "cxx_modules": "False",
+    "import_std": "False",
+    "std_format": "True",
+    "no_crtp": "False",
+    "contracts": "gsl-lite",
+    "freestanding": "False",
+    "config-summary-str": "GCC-16 C++20 std::format modules=no import_std=no no_crtp=no gsl-lite Debug",
+    "conan-settings": "-s compiler=gcc -s compiler.version=16 -s compiler.cppstd=20 -s build_type=Debug",
+    "conan-build-folder": "gcc-16-20",
+    "conan-args": "-c 'tools.build:compiler_executables={\"c\": \"/home/linuxbrew/.linuxbrew/bin/gcc-16\", \"cpp\": \"/home/linuxbrew/.linuxbrew/bin/g++-16\"}' -o '&:cxx_modules=False' -o '&:import_std=False' -o '&:std_format=True' -o '&:no_crtp=False' -o '&:contracts=gsl-lite' -o '&:freestanding=False'",
+    "slot": "r18",
+    "key": "ubuntu-24.04-std::format-gsl-lite-GCC--Debug-16-20",
+    "donor": "r18"
+  },
+  {
+    "toolchain": {
+      "name": "GCC-16 (arm64)",
+      "os": "ubuntu-24.04-arm",
+      "compiler": {
+        "type": "GCC",
+        "version": 16,
+        "cc": "/home/linuxbrew/.linuxbrew/bin/gcc-16",
+        "cxx": "/home/linuxbrew/.linuxbrew/bin/g++-16",
+        "xcode_version": null
+      },
+      "lib": null
+    },
+    "std": 20,
+    "build_type": "Debug",
+    "formatting": "std::format",
+    "cxx_modules": "False",
+    "import_std": "False",
+    "std_format": "True",
+    "no_crtp": "False",
+    "contracts": "gsl-lite",
+    "freestanding": "False",
+    "config-summary-str": "GCC-16 (arm64) C++20 std::format modules=no import_std=no no_crtp=no gsl-lite Debug",
+    "conan-settings": "-s compiler=gcc -s compiler.version=16 -s compiler.cppstd=20 -s build_type=Debug",
+    "conan-build-folder": "gcc-16-20",
+    "conan-args": "-c 'tools.build:compiler_executables={\"c\": \"/home/linuxbrew/.linuxbrew/bin/gcc-16\", \"cpp\": \"/home/linuxbrew/.linuxbrew/bin/g++-16\"}' -o '&:cxx_modules=False' -o '&:import_std=False' -o '&:std_format=True' -o '&:no_crtp=False' -o '&:contracts=gsl-lite' -o '&:freestanding=False'",
+    "slot": "r19",
+    "key": "ubuntu-24.04-arm-std::format-gsl-lite-GCC--Debug-16-20",
+    "donor": "r19"
+  },
+  {
+    "toolchain": {
+      "name": "GCC-13",
+      "os": "ubuntu-24.04",
+      "compiler": {
+        "type": "GCC",
+        "version": 13,
+        "cc": "gcc-13",
+        "cxx": "g++-13",
+        "xcode_version": null
+      },
+      "lib": null
+    },
+    "std": 23,
+    "build_type": "Debug",
+    "formatting": "std::format",
+    "cxx_modules": "False",
+    "import_std": "False",
+    "std_format": "True",
+    "no_crtp": "False",
+    "contracts": "ms-gsl",
+    "freestanding": "False",
+    "config-summary-str": "GCC-13 C++23 std::format modules=no import_std=no no_crtp=no ms-gsl Debug",
+    "conan-settings": "-s compiler=gcc -s compiler.version=13 -s compiler.cppstd=23 -s build_type=Debug",
+    "conan-build-folder": "gcc-13-23",
+    "conan-args": "-c 'tools.build:compiler_executables={\"c\": \"gcc-13\", \"cpp\": \"g++-13\"}' -o '&:cxx_modules=False' -o '&:import_std=False' -o '&:std_format=True' -o '&:no_crtp=False' -o '&:contracts=ms-gsl' -o '&:freestanding=False'",
+    "slot": "r20",
+    "key": "ubuntu-24.04-std::format-ms-gsl-GCC--Debug-13-23",
+    "donor": "r20"
+  },
+  {
+    "toolchain": {
+      "name": "GCC-16 (arm64)",
+      "os": "ubuntu-24.04-arm",
+      "compiler": {
+        "type": "GCC",
+        "version": 16,
+        "cc": "/home/linuxbrew/.linuxbrew/bin/gcc-16",
+        "cxx": "/home/linuxbrew/.linuxbrew/bin/g++-16",
+        "xcode_version": null
+      },
+      "lib": null
+    },
+    "std": 23,
+    "build_type": "Debug",
+    "formatting": "std::format",
+    "cxx_modules": "False",
+    "import_std": "False",
+    "std_format": "True",
+    "no_crtp": "True",
+    "contracts": "none",
+    "freestanding": "False",
+    "config-summary-str": "GCC-16 (arm64) C++23 std::format modules=no import_std=no no_crtp=yes none Debug",
+    "conan-settings": "-s compiler=gcc -s compiler.version=16 -s compiler.cppstd=23 -s build_type=Debug",
+    "conan-build-folder": "gcc-16-23",
+    "conan-args": "-c 'tools.build:compiler_executables={\"c\": \"/home/linuxbrew/.linuxbrew/bin/gcc-16\", \"cpp\": \"/home/linuxbrew/.linuxbrew/bin/g++-16\"}' -o '&:cxx_modules=False' -o '&:import_std=False' -o '&:std_format=True' -o '&:no_crtp=True' -o '&:contracts=none' -o '&:freestanding=False'",
+    "slot": "r21",
+    "key": "ubuntu-24.04-arm-std::format-none-GCC--Debug-16-23",
+    "donor": "r21"
+  },
+  {
+    "toolchain": {
+      "name": "Clang-20 (x86-64)",
+      "os": "ubuntu-24.04",
+      "compiler": {
+        "type": "CLANG",
+        "version": 20,
+        "cc": "clang-20",
+        "cxx": "clang++-20",
+        "xcode_version": null
+      },
+      "lib": "libc++"
+    },
+    "std": 23,
+    "build_type": "Debug",
+    "formatting": "std::format",
+    "cxx_modules": "False",
+    "import_std": "True",
+    "std_format": "True",
+    "no_crtp": "False",
+    "contracts": "none",
+    "freestanding": "False",
+    "config-summary-str": "Clang-20 (x86-64) C++23 std::format modules=no import_std=yes no_crtp=no none Debug",
+    "conan-settings": "-s compiler=clang -s compiler.version=20 -s compiler.cppstd=23 -s build_type=Debug -s compiler.libcxx=libc++",
+    "conan-build-folder": "clang-20-23",
+    "conan-args": "-c 'tools.build:compiler_executables={\"c\": \"clang-20\", \"cpp\": \"clang++-20\"}' -o '&:cxx_modules=False' -o '&:import_std=True' -o '&:std_format=True' -o '&:no_crtp=False' -o '&:contracts=none' -o '&:freestanding=False'",
+    "slot": "r22",
+    "key": "ubuntu-24.04-std::format-none-CLANG-libc++-Debug-20-23",
+    "donor": "r22"
+  },
+  {
+    "toolchain": {
+      "name": "Clang-21 (x86-64)",
+      "os": "ubuntu-24.04",
+      "compiler": {
+        "type": "CLANG",
+        "version": 21,
+        "cc": "clang-21",
+        "cxx": "clang++-21",
+        "xcode_version": null
+      },
+      "lib": "libc++"
+    },
+    "std": 23,
+    "build_type": "Release",
+    "formatting": "std::format",
+    "cxx_modules": "False",
+    "import_std": "True",
+    "std_format": "True",
+    "no_crtp": "False",
+    "contracts": "none",
+    "freestanding": "False",
+    "config-summary-str": "Clang-21 (x86-64) C++23 std::format modules=no import_std=yes no_crtp=no none Release",
+    "conan-settings": "-s compiler=clang -s compiler.version=21 -s compiler.cppstd=23 -s build_type=Release -s compiler.libcxx=libc++",
+    "conan-build-folder": "clang-21-23",
+    "conan-args": "-c 'tools.build:compiler_executables={\"c\": \"clang-21\", \"cpp\": \"clang++-21\"}' -o '&:cxx_modules=False' -o '&:import_std=True' -o '&:std_format=True' -o '&:no_crtp=False' -o '&:contracts=none' -o '&:freestanding=False'",
+    "slot": "r23",
+    "key": "ubuntu-24.04-std::format-none-CLANG-libc++-Release-21-23",
+    "donor": "r23"
+  },
+  {
+    "toolchain": {
+      "name": "Clang-23 (arm64)",
+      "os": "ubuntu-24.04-arm",
+      "compiler": {
+        "type": "CLANG",
+        "version": 23,
+        "cc": "clang-23",
+        "cxx": "clang++-23",
+        "xcode_version": null
+      },
+      "lib": "libc++"
+    },
+    "std": 23,
+    "build_type": "Debug",
+    "formatting": "std::format",
+    "cxx_modules": "False",
+    "import_std": "True",
+    "std_format": "True",
+    "no_crtp": "False",
+    "contracts": "none",
+    "freestanding": "False",
+    "config-summary-str": "Clang-23 (arm64) C++23 std::format modules=no import_std=yes no_crtp=no none Debug",
+    "conan-settings": "-s compiler=clang -s compiler.version=23 -s compiler.cppstd=23 -s build_type=Debug -s compiler.libcxx=libc++",
+    "conan-build-folder": "clang-23-23",
+    "conan-args": "-c 'tools.build:compiler_executables={\"c\": \"clang-23\", \"cpp\": \"clang++-23\"}' -o '&:cxx_modules=False' -o '&:import_std=True' -o '&:std_format=True' -o '&:no_crtp=False' -o '&:contracts=none' -o '&:freestanding=False'",
+    "slot": "r24",
+    "key": "ubuntu-24.04-arm-std::format-none-CLANG-libc++-Debug-23-23",
+    "donor": "r24"
+  },
+  {
+    "toolchain": {
+      "name": "Clang-23 (x86-64)",
+      "os": "ubuntu-24.04",
+      "compiler": {
+        "type": "CLANG",
+        "version": 23,
+        "cc": "clang-23",
+        "cxx": "clang++-23",
+        "xcode_version": null
+      },
+      "lib": "libc++"
+    },
+    "std": 23,
+    "build_type": "Debug",
+    "formatting": "std::format",
+    "cxx_modules": "False",
+    "import_std": "True",
+    "std_format": "True",
+    "no_crtp": "False",
+    "contracts": "none",
+    "freestanding": "False",
+    "config-summary-str": "Clang-23 (x86-64) C++23 std::format modules=no import_std=yes no_crtp=no none Debug",
+    "conan-settings": "-s compiler=clang -s compiler.version=23 -s compiler.cppstd=23 -s build_type=Debug -s compiler.libcxx=libc++",
+    "conan-build-folder": "clang-23-23",
+    "conan-args": "-c 'tools.build:compiler_executables={\"c\": \"clang-23\", \"cpp\": \"clang++-23\"}' -o '&:cxx_modules=False' -o '&:import_std=True' -o '&:std_format=True' -o '&:no_crtp=False' -o '&:contracts=none' -o '&:freestanding=False'",
+    "slot": "r25",
+    "key": "ubuntu-24.04-std::format-none-CLANG-libc++-Debug-23-23",
+    "donor": "r25"
+  },
+  {
+    "toolchain": {
+      "name": "GCC-15",
+      "os": "ubuntu-24.04",
+      "compiler": {
+        "type": "GCC",
+        "version": 15,
+        "cc": "/home/linuxbrew/.linuxbrew/bin/gcc-15",
+        "cxx": "/home/linuxbrew/.linuxbrew/bin/g++-15",
+        "xcode_version": null
+      },
+      "lib": null
+    },
+    "std": 23,
+    "build_type": "Debug",
+    "formatting": "std::format",
+    "cxx_modules": "False",
+    "import_std": "True",
+    "std_format": "True",
+    "no_crtp": "False",
+    "contracts": "none",
+    "freestanding": "False",
+    "config-summary-str": "GCC-15 C++23 std::format modules=no import_std=yes no_crtp=no none Debug",
+    "conan-settings": "-s compiler=gcc -s compiler.version=15 -s compiler.cppstd=23 -s build_type=Debug",
+    "conan-build-folder": "gcc-15-23",
+    "conan-args": "-c 'tools.build:compiler_executables={\"c\": \"/home/linuxbrew/.linuxbrew/bin/gcc-15\", \"cpp\": \"/home/linuxbrew/.linuxbrew/bin/g++-15\"}' -o '&:cxx_modules=False' -o '&:import_std=True' -o '&:std_format=True' -o '&:no_crtp=False' -o '&:contracts=none' -o '&:freestanding=False'",
+    "slot": "r26",
+    "key": "ubuntu-24.04-std::format-none-GCC--Debug-15-23",
+    "donor": "r26"
+  },
+  {
+    "toolchain": {
+      "name": "GCC-16",
+      "os": "ubuntu-24.04",
+      "compiler": {
+        "type": "GCC",
+        "version": 16,
+        "cc": "/home/linuxbrew/.linuxbrew/bin/gcc-16",
+        "cxx": "/home/linuxbrew/.linuxbrew/bin/g++-16",
+        "xcode_version": null
+      },
+      "lib": null
+    },
+    "std": 23,
+    "build_type": "Debug",
+    "formatting": "std::format",
+    "cxx_modules": "False",
+    "import_std": "True",
+    "std_format": "True",
+    "no_crtp": "False",
+    "contracts": "none",
+    "freestanding": "False",
+    "config-summary-str": "GCC-16 C++23 std::format modules=no import_std=yes no_crtp=no none Debug",
+    "conan-settings": "-s compiler=gcc -s compiler.version=16 -s compiler.cppstd=23 -s build_type=Debug",
+    "conan-build-folder": "gcc-16-23",
+    "conan-args": "-c 'tools.build:compiler_executables={\"c\": \"/home/linuxbrew/.linuxbrew/bin/gcc-16\", \"cpp\": \"/home/linuxbrew/.linuxbrew/bin/g++-16\"}' -o '&:cxx_modules=False' -o '&:import_std=True' -o '&:std_format=True' -o '&:no_crtp=False' -o '&:contracts=none' -o '&:freestanding=False'",
+    "slot": "r27",
+    "key": "ubuntu-24.04-std::format-none-GCC--Debug-16-23",
+    "donor": "r27"
+  },
+  {
+    "toolchain": {
+      "name": "GCC-16 (arm64)",
+      "os": "ubuntu-24.04-arm",
+      "compiler": {
+        "type": "GCC",
+        "version": 16,
+        "cc": "/home/linuxbrew/.linuxbrew/bin/gcc-16",
+        "cxx": "/home/linuxbrew/.linuxbrew/bin/g++-16",
+        "xcode_version": null
+      },
+      "lib": null
+    },
+    "std": 23,
+    "build_type": "Release",
+    "formatting": "std::format",
+    "cxx_modules": "False",
+    "import_std": "True",
+    "std_format": "True",
+    "no_crtp": "False",
+    "contracts": "none",
+    "freestanding": "False",
+    "config-summary-str": "GCC-16 (arm64) C++23 std::format modules=no import_std=yes no_crtp=no none Release",
+    "conan-settings": "-s compiler=gcc -s compiler.version=16 -s compiler.cppstd=23 -s build_type=Release",
+    "conan-build-folder": "gcc-16-23",
+    "conan-args": "-c 'tools.build:compiler_executables={\"c\": \"/home/linuxbrew/.linuxbrew/bin/gcc-16\", \"cpp\": \"/home/linuxbrew/.linuxbrew/bin/g++-16\"}' -o '&:cxx_modules=False' -o '&:import_std=True' -o '&:std_format=True' -o '&:no_crtp=False' -o '&:contracts=none' -o '&:freestanding=False'",
+    "slot": "r28",
+    "key": "ubuntu-24.04-arm-std::format-none-GCC--Release-16-23",
+    "donor": "r28"
+  },
+  {
+    "toolchain": {
+      "name": "GCC-16",
+      "os": "ubuntu-24.04",
+      "compiler": {
+        "type": "GCC",
+        "version": 16,
+        "cc": "/home/linuxbrew/.linuxbrew/bin/gcc-16",
+        "cxx": "/home/linuxbrew/.linuxbrew/bin/g++-16",
+        "xcode_version": null
+      },
+      "lib": null
+    },
+    "std": 26,
+    "build_type": "Release",
+    "formatting": "std::format",
+    "cxx_modules": "False",
+    "import_std": "True",
+    "std_format": "True",
+    "no_crtp": "False",
+    "contracts": "std",
+    "freestanding": "False",
+    "config-summary-str": "GCC-16 C++26 std::format modules=no import_std=yes no_crtp=no std Release",
+    "conan-settings": "-s compiler=gcc -s compiler.version=16 -s compiler.cppstd=26 -s build_type=Release",
+    "conan-build-folder": "gcc-16-26",
+    "conan-args": "-c 'tools.build:compiler_executables={\"c\": \"/home/linuxbrew/.linuxbrew/bin/gcc-16\", \"cpp\": \"/home/linuxbrew/.linuxbrew/bin/g++-16\"}' -o '&:cxx_modules=False' -o '&:import_std=True' -o '&:std_format=True' -o '&:no_crtp=False' -o '&:contracts=std' -o '&:freestanding=False'",
+    "slot": "r29",
+    "key": "ubuntu-24.04-std::format-std-GCC--Release-16-26",
+    "donor": "r29"
+  },
+  {
+    "toolchain": {
+      "name": "GCC-16 (arm64)",
+      "os": "ubuntu-24.04-arm",
+      "compiler": {
+        "type": "GCC",
+        "version": 16,
+        "cc": "/home/linuxbrew/.linuxbrew/bin/gcc-16",
+        "cxx": "/home/linuxbrew/.linuxbrew/bin/g++-16",
+        "xcode_version": null
+      },
+      "lib": null
+    },
+    "std": 26,
+    "build_type": "Release",
+    "formatting": "std::format",
+    "cxx_modules": "False",
+    "import_std": "True",
+    "std_format": "True",
+    "no_crtp": "False",
+    "contracts": "std",
+    "freestanding": "False",
+    "config-summary-str": "GCC-16 (arm64) C++26 std::format modules=no import_std=yes no_crtp=no std Release",
+    "conan-settings": "-s compiler=gcc -s compiler.version=16 -s compiler.cppstd=26 -s build_type=Release",
+    "conan-build-folder": "gcc-16-26",
+    "conan-args": "-c 'tools.build:compiler_executables={\"c\": \"/home/linuxbrew/.linuxbrew/bin/gcc-16\", \"cpp\": \"/home/linuxbrew/.linuxbrew/bin/g++-16\"}' -o '&:cxx_modules=False' -o '&:import_std=True' -o '&:std_format=True' -o '&:no_crtp=False' -o '&:contracts=std' -o '&:freestanding=False'",
+    "slot": "r30",
+    "key": "ubuntu-24.04-arm-std::format-std-GCC--Release-16-26",
+    "donor": "r30"
+  },
+  {
+    "toolchain": {
+      "name": "Clang-18 (x86-64)",
+      "os": "ubuntu-24.04",
+      "compiler": {
+        "type": "CLANG",
+        "version": 18,
+        "cc": "clang-18",
+        "cxx": "clang++-18",
+        "xcode_version": null
+      },
+      "lib": "libc++"
+    },
+    "std": 23,
+    "build_type": "Release",
+    "formatting": "std::format",
+    "cxx_modules": "False",
+    "import_std": "True",
+    "std_format": "True",
+    "no_crtp": "True",
+    "contracts": "none",
+    "freestanding": "False",
+    "config-summary-str": "Clang-18 (x86-64) C++23 std::format modules=no import_std=yes no_crtp=yes none Release",
+    "conan-settings": "-s compiler=clang -s compiler.version=18 -s compiler.cppstd=23 -s build_type=Release -s compiler.libcxx=libc++",
+    "conan-build-folder": "clang-18-23",
+    "conan-args": "-c 'tools.build:compiler_executables={\"c\": \"clang-18\", \"cpp\": \"clang++-18\"}' -o '&:cxx_modules=False' -o '&:import_std=True' -o '&:std_format=True' -o '&:no_crtp=True' -o '&:contracts=none' -o '&:freestanding=False'",
+    "slot": "r31",
+    "key": "ubuntu-24.04-std::format-none-CLANG-libc++-Release-18-23",
+    "donor": "r31"
+  },
+  {
+    "toolchain": {
+      "name": "Clang-17 (x86-64)",
+      "os": "ubuntu-24.04",
+      "compiler": {
+        "type": "CLANG",
+        "version": 17,
+        "cc": "clang-17",
+        "cxx": "clang++-17",
+        "xcode_version": null
+      },
+      "lib": "libc++"
+    },
+    "std": 20,
+    "build_type": "Debug",
+    "formatting": "std::format",
+    "cxx_modules": "True",
+    "import_std": "False",
+    "std_format": "True",
+    "no_crtp": "False",
+    "contracts": "gsl-lite",
+    "freestanding": "False",
+    "config-summary-str": "Clang-17 (x86-64) C++20 std::format modules=yes import_std=no no_crtp=no gsl-lite Debug",
+    "conan-settings": "-s compiler=clang -s compiler.version=17 -s compiler.cppstd=20 -s build_type=Debug -s compiler.libcxx=libc++",
+    "conan-build-folder": "clang-17-20",
+    "conan-args": "-c 'tools.build:compiler_executables={\"c\": \"clang-17\", \"cpp\": \"clang++-17\"}' -o '&:cxx_modules=True' -o '&:import_std=False' -o '&:std_format=True' -o '&:no_crtp=False' -o '&:contracts=gsl-lite' -o '&:freestanding=False'",
+    "slot": "r32",
+    "key": "ubuntu-24.04-std::format-gsl-lite-CLANG-libc++-Debug-17-20",
+    "donor": "r09"
+  },
+  {
+    "toolchain": {
+      "name": "Clang-18 (x86-64)",
+      "os": "ubuntu-24.04",
+      "compiler": {
+        "type": "CLANG",
+        "version": 18,
+        "cc": "clang-18",
+        "cxx": "clang++-18",
+        "xcode_version": null
+      },
+      "lib": "libc++"
+    },
+    "std": 20,
+    "build_type": "Debug",
+    "formatting": "std::format",
+    "cxx_modules": "True",
+    "import_std": "False",
+    "std_format": "True",
+    "no_crtp": "False",
+    "contracts": "gsl-lite",
+    "freestanding": "False",
+    "config-summary-str": "Clang-18 (x86-64) C++20 std::format modules=yes import_std=no no_crtp=no gsl-lite Debug",
+    "conan-settings": "-s compiler=clang -s compiler.version=18 -s compiler.cppstd=20 -s build_type=Debug -s compiler.libcxx=libc++",
+    "conan-build-folder": "clang-18-20",
+    "conan-args": "-c 'tools.build:compiler_executables={\"c\": \"clang-18\", \"cpp\": \"clang++-18\"}' -o '&:cxx_modules=True' -o '&:import_std=False' -o '&:std_format=True' -o '&:no_crtp=False' -o '&:contracts=gsl-lite' -o '&:freestanding=False'",
+    "slot": "r33",
+    "key": "ubuntu-24.04-std::format-gsl-lite-CLANG-libc++-Debug-18-20",
+    "donor": "r10"
+  },
+  {
+    "toolchain": {
+      "name": "Clang-20 (x86-64)",
+      "os": "ubuntu-24.04",
+      "compiler": {
+        "type": "CLANG",
+        "version": 20,
+        "cc": "clang-20",
+        "cxx": "clang++-20",
+        "xcode_version": null
+      },
+      "lib": "libc++"
+    },
+    "std": 20,
+    "build_type": "Debug",
+    "formatting": "std::format",
+    "cxx_modules": "True",
+    "import_std": "False",
+    "std_format": "True",
+    "no_crtp": "False",
+    "contracts": "gsl-lite",
+    "freestanding": "False",
+    "config-summary-str": "Clang-20 (x86-64) C++20 std::format modules=yes import_std=no no_crtp=no gsl-lite Debug",
+    "conan-settings": "-s compiler=clang -s compiler.version=20 -s compiler.cppstd=20 -s build_type=Debug -s compiler.libcxx=libc++",
+    "conan-build-folder": "clang-20-20",
+    "conan-args": "-c 'tools.build:compiler_executables={\"c\": \"clang-20\", \"cpp\": \"clang++-20\"}' -o '&:cxx_modules=True' -o '&:import_std=False' -o '&:std_format=True' -o '&:no_crtp=False' -o '&:contracts=gsl-lite' -o '&:freestanding=False'",
+    "slot": "r34",
+    "key": "ubuntu-24.04-std::format-gsl-lite-CLANG-libc++-Debug-20-20",
+    "donor": "r11"
+  },
+  {
+    "toolchain": {
+      "name": "Clang-21 (x86-64)",
+      "os": "ubuntu-24.04",
+      "compiler": {
+        "type": "CLANG",
+        "version": 21,
+        "cc": "clang-21",
+        "cxx": "clang++-21",
+        "xcode_version": null
+      },
+      "lib": "libc++"
+    },
+    "std": 20,
+    "build_type": "Debug",
+    "formatting": "std::format",
+    "cxx_modules": "True",
+    "import_std": "False",
+    "std_format": "True",
+    "no_crtp": "False",
+    "contracts": "gsl-lite",
+    "freestanding": "False",
+    "config-summary-str": "Clang-21 (x86-64) C++20 std::format modules=yes import_std=no no_crtp=no gsl-lite Debug",
+    "conan-settings": "-s compiler=clang -s compiler.version=21 -s compiler.cppstd=20 -s build_type=Debug -s compiler.libcxx=libc++",
+    "conan-build-folder": "clang-21-20",
+    "conan-args": "-c 'tools.build:compiler_executables={\"c\": \"clang-21\", \"cpp\": \"clang++-21\"}' -o '&:cxx_modules=True' -o '&:import_std=False' -o '&:std_format=True' -o '&:no_crtp=False' -o '&:contracts=gsl-lite' -o '&:freestanding=False'",
+    "slot": "r35",
+    "key": "ubuntu-24.04-std::format-gsl-lite-CLANG-libc++-Debug-21-20",
+    "donor": "r12"
+  },
+  {
+    "toolchain": {
+      "name": "Clang-23 (arm64)",
+      "os": "ubuntu-24.04-arm",
+      "compiler": {
+        "type": "CLANG",
+        "version": 23,
+        "cc": "clang-23",
+        "cxx": "clang++-23",
+        "xcode_version": null
+      },
+      "lib": "libc++"
+    },
+    "std": 20,
+    "build_type": "Debug",
+    "formatting": "std::format",
+    "cxx_modules": "True",
+    "import_std": "False",
+    "std_format": "True",
+    "no_crtp": "False",
+    "contracts": "gsl-lite",
+    "freestanding": "False",
+    "config-summary-str": "Clang-23 (arm64) C++20 std::format modules=yes import_std=no no_crtp=no gsl-lite Debug",
+    "conan-settings": "-s compiler=clang -s compiler.version=23 -s compiler.cppstd=20 -s build_type=Debug -s compiler.libcxx=libc++",
+    "conan-build-folder": "clang-23-20",
+    "conan-args": "-c 'tools.build:compiler_executables={\"c\": \"clang-23\", \"cpp\": \"clang++-23\"}' -o '&:cxx_modules=True' -o '&:import_std=False' -o '&:std_format=True' -o '&:no_crtp=False' -o '&:contracts=gsl-lite' -o '&:freestanding=False'",
+    "slot": "r36",
+    "key": "ubuntu-24.04-arm-std::format-gsl-lite-CLANG-libc++-Debug-23-20",
+    "donor": "r13"
+  },
+  {
+    "toolchain": {
+      "name": "Clang-23 (x86-64)",
+      "os": "ubuntu-24.04",
+      "compiler": {
+        "type": "CLANG",
+        "version": 23,
+        "cc": "clang-23",
+        "cxx": "clang++-23",
+        "xcode_version": null
+      },
+      "lib": "libc++"
+    },
+    "std": 20,
+    "build_type": "Debug",
+    "formatting": "std::format",
+    "cxx_modules": "True",
+    "import_std": "False",
+    "std_format": "True",
+    "no_crtp": "False",
+    "contracts": "gsl-lite",
+    "freestanding": "False",
+    "config-summary-str": "Clang-23 (x86-64) C++20 std::format modules=yes import_std=no no_crtp=no gsl-lite Debug",
+    "conan-settings": "-s compiler=clang -s compiler.version=23 -s compiler.cppstd=20 -s build_type=Debug -s compiler.libcxx=libc++",
+    "conan-build-folder": "clang-23-20",
+    "conan-args": "-c 'tools.build:compiler_executables={\"c\": \"clang-23\", \"cpp\": \"clang++-23\"}' -o '&:cxx_modules=True' -o '&:import_std=False' -o '&:std_format=True' -o '&:no_crtp=False' -o '&:contracts=gsl-lite' -o '&:freestanding=False'",
+    "slot": "r37",
+    "key": "ubuntu-24.04-std::format-gsl-lite-CLANG-libc++-Debug-23-20",
+    "donor": "r14"
+  },
+  {
+    "toolchain": {
+      "name": "Clang-20 (x86-64)",
+      "os": "ubuntu-24.04",
+      "compiler": {
+        "type": "CLANG",
+        "version": 20,
+        "cc": "clang-20",
+        "cxx": "clang++-20",
+        "xcode_version": null
+      },
+      "lib": "libc++"
+    },
+    "std": 23,
+    "build_type": "Debug",
+    "formatting": "std::format",
+    "cxx_modules": "True",
+    "import_std": "False",
+    "std_format": "True",
+    "no_crtp": "True",
+    "contracts": "gsl-lite",
+    "freestanding": "False",
+    "config-summary-str": "Clang-20 (x86-64) C++23 std::format modules=yes import_std=no no_crtp=yes gsl-lite Debug",
+    "conan-settings": "-s compiler=clang -s compiler.version=20 -s compiler.cppstd=23 -s build_type=Debug -s compiler.libcxx=libc++",
+    "conan-build-folder": "clang-20-23",
+    "conan-args": "-c 'tools.build:compiler_executables={\"c\": \"clang-20\", \"cpp\": \"clang++-20\"}' -o '&:cxx_modules=True' -o '&:import_std=False' -o '&:std_format=True' -o '&:no_crtp=True' -o '&:contracts=gsl-lite' -o '&:freestanding=False'",
+    "slot": "r38",
+    "key": "ubuntu-24.04-std::format-gsl-lite-CLANG-libc++-Debug-20-23",
+    "donor": "r38"
+  },
+  {
+    "toolchain": {
+      "name": "Clang-23 (x86-64)",
+      "os": "ubuntu-24.04",
+      "compiler": {
+        "type": "CLANG",
+        "version": 23,
+        "cc": "clang-23",
+        "cxx": "clang++-23",
+        "xcode_version": null
+      },
+      "lib": "libc++"
+    },
+    "std": 23,
+    "build_type": "Debug",
+    "formatting": "std::format",
+    "cxx_modules": "True",
+    "import_std": "False",
+    "std_format": "True",
+    "no_crtp": "True",
+    "contracts": "none",
+    "freestanding": "False",
+    "config-summary-str": "Clang-23 (x86-64) C++23 std::format modules=yes import_std=no no_crtp=yes none Debug",
+    "conan-settings": "-s compiler=clang -s compiler.version=23 -s compiler.cppstd=23 -s build_type=Debug -s compiler.libcxx=libc++",
+    "conan-build-folder": "clang-23-23",
+    "conan-args": "-c 'tools.build:compiler_executables={\"c\": \"clang-23\", \"cpp\": \"clang++-23\"}' -o '&:cxx_modules=True' -o '&:import_std=False' -o '&:std_format=True' -o '&:no_crtp=True' -o '&:contracts=none' -o '&:freestanding=False'",
+    "slot": "r39",
+    "key": "ubuntu-24.04-std::format-none-CLANG-libc++-Debug-23-23",
+    "donor": "r25"
+  },
+  {
+    "toolchain": {
+      "name": "Clang-20 (x86-64)",
+      "os": "ubuntu-24.04",
+      "compiler": {
+        "type": "CLANG",
+        "version": 20,
+        "cc": "clang-20",
+        "cxx": "clang++-20",
+        "xcode_version": null
+      },
+      "lib": "libc++"
+    },
+    "std": 23,
+    "build_type": "Release",
+    "formatting": "std::format",
+    "cxx_modules": "True",
+    "import_std": "True",
+    "std_format": "True",
+    "no_crtp": "False",
+    "contracts": "none",
+    "freestanding": "False",
+    "config-summary-str": "Clang-20 (x86-64) C++23 std::format modules=yes import_std=yes no_crtp=no none Release",
+    "conan-settings": "-s compiler=clang -s compiler.version=20 -s compiler.cppstd=23 -s build_type=Release -s compiler.libcxx=libc++",
+    "conan-build-folder": "clang-20-23",
+    "conan-args": "-c 'tools.build:compiler_executables={\"c\": \"clang-20\", \"cpp\": \"clang++-20\"}' -o '&:cxx_modules=True' -o '&:import_std=True' -o '&:std_format=True' -o '&:no_crtp=False' -o '&:contracts=none' -o '&:freestanding=False'",
+    "slot": "r40",
+    "key": "ubuntu-24.04-std::format-none-CLANG-libc++-Release-20-23",
+    "donor": "r40"
+  },
+  {
+    "toolchain": {
+      "name": "Clang-23 (x86-64)",
+      "os": "ubuntu-24.04",
+      "compiler": {
+        "type": "CLANG",
+        "version": 23,
+        "cc": "clang-23",
+        "cxx": "clang++-23",
+        "xcode_version": null
+      },
+      "lib": "libc++"
+    },
+    "std": 23,
+    "build_type": "Release",
+    "formatting": "std::format",
+    "cxx_modules": "True",
+    "import_std": "True",
+    "std_format": "True",
+    "no_crtp": "False",
+    "contracts": "none",
+    "freestanding": "False",
+    "config-summary-str": "Clang-23 (x86-64) C++23 std::format modules=yes import_std=yes no_crtp=no none Release",
+    "conan-settings": "-s compiler=clang -s compiler.version=23 -s compiler.cppstd=23 -s build_type=Release -s compiler.libcxx=libc++",
+    "conan-build-folder": "clang-23-23",
+    "conan-args": "-c 'tools.build:compiler_executables={\"c\": \"clang-23\", \"cpp\": \"clang++-23\"}' -o '&:cxx_modules=True' -o '&:import_std=True' -o '&:std_format=True' -o '&:no_crtp=False' -o '&:contracts=none' -o '&:freestanding=False'",
+    "slot": "r41",
+    "key": "ubuntu-24.04-std::format-none-CLANG-libc++-Release-23-23",
+    "donor": "r41"
+  },
+  {
+    "toolchain": {
+      "name": "Clang-18 (x86-64)",
+      "os": "ubuntu-24.04",
+      "compiler": {
+        "type": "CLANG",
+        "version": 18,
+        "cc": "clang-18",
+        "cxx": "clang++-18",
+        "xcode_version": null
+      },
+      "lib": "libc++"
+    },
+    "std": 23,
+    "build_type": "Debug",
+    "formatting": "std::format",
+    "cxx_modules": "True",
+    "import_std": "True",
+    "std_format": "True",
+    "no_crtp": "True",
+    "contracts": "none",
+    "freestanding": "False",
+    "config-summary-str": "Clang-18 (x86-64) C++23 std::format modules=yes import_std=yes no_crtp=yes none Debug",
+    "conan-settings": "-s compiler=clang -s compiler.version=18 -s compiler.cppstd=23 -s build_type=Debug -s compiler.libcxx=libc++",
+    "conan-build-folder": "clang-18-23",
+    "conan-args": "-c 'tools.build:compiler_executables={\"c\": \"clang-18\", \"cpp\": \"clang++-18\"}' -o '&:cxx_modules=True' -o '&:import_std=True' -o '&:std_format=True' -o '&:no_crtp=True' -o '&:contracts=none' -o '&:freestanding=False'",
+    "slot": "r42",
+    "key": "ubuntu-24.04-std::format-none-CLANG-libc++-Debug-18-23",
+    "donor": "r42"
+  },
+  {
+    "toolchain": {
+      "name": "Clang-21 (x86-64)",
+      "os": "ubuntu-24.04",
+      "compiler": {
+        "type": "CLANG",
+        "version": 21,
+        "cc": "clang-21",
+        "cxx": "clang++-21",
+        "xcode_version": null
+      },
+      "lib": "libc++"
+    },
+    "std": 23,
+    "build_type": "Release",
+    "formatting": "std::format",
+    "cxx_modules": "True",
+    "import_std": "True",
+    "std_format": "True",
+    "no_crtp": "True",
+    "contracts": "none",
+    "freestanding": "False",
+    "config-summary-str": "Clang-21 (x86-64) C++23 std::format modules=yes import_std=yes no_crtp=yes none Release",
+    "conan-settings": "-s compiler=clang -s compiler.version=21 -s compiler.cppstd=23 -s build_type=Release -s compiler.libcxx=libc++",
+    "conan-build-folder": "clang-21-23",
+    "conan-args": "-c 'tools.build:compiler_executables={\"c\": \"clang-21\", \"cpp\": \"clang++-21\"}' -o '&:cxx_modules=True' -o '&:import_std=True' -o '&:std_format=True' -o '&:no_crtp=True' -o '&:contracts=none' -o '&:freestanding=False'",
+    "slot": "r43",
+    "key": "ubuntu-24.04-std::format-none-CLANG-libc++-Release-21-23",
+    "donor": "r23"
+  },
+  {
+    "toolchain": {
+      "name": "Clang-23 (arm64)",
+      "os": "ubuntu-24.04-arm",
+      "compiler": {
+        "type": "CLANG",
+        "version": 23,
+        "cc": "clang-23",
+        "cxx": "clang++-23",
+        "xcode_version": null
+      },
+      "lib": "libc++"
+    },
+    "std": 23,
+    "build_type": "Debug",
+    "formatting": "std::format",
+    "cxx_modules": "True",
+    "import_std": "True",
+    "std_format": "True",
+    "no_crtp": "True",
+    "contracts": "none",
+    "freestanding": "False",
+    "config-summary-str": "Clang-23 (arm64) C++23 std::format modules=yes import_std=yes no_crtp=yes none Debug",
+    "conan-settings": "-s compiler=clang -s compiler.version=23 -s compiler.cppstd=23 -s build_type=Debug -s compiler.libcxx=libc++",
+    "conan-build-folder": "clang-23-23",
+    "conan-args": "-c 'tools.build:compiler_executables={\"c\": \"clang-23\", \"cpp\": \"clang++-23\"}' -o '&:cxx_modules=True' -o '&:import_std=True' -o '&:std_format=True' -o '&:no_crtp=True' -o '&:contracts=none' -o '&:freestanding=False'",
+    "slot": "r44",
+    "key": "ubuntu-24.04-arm-std::format-none-CLANG-libc++-Debug-23-23",
+    "donor": "r24"
+  }
+]
