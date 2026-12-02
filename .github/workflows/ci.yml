@@ -21,7 +21,7 @@
 # SOFTWARE.
 
 name: Linux Conan matrix
-run-name: ${{ inputs.phase }} ${{ inputs.policy }} ${{ inputs.seed }}
+run-name: ${{ inputs.layout }} ${{ inputs.phase }} ${{ inputs.policy }} ${{ inputs.seed }}
 'on':
   workflow_dispatch:
     inputs:
@@ -42,6 +42,14 @@ run-name: ${{ inputs.phase }} ${{ inputs.policy }} ${{ inputs.seed }}
         required: false
         type: string
         default: none
+      layout:
+        description: Rolling uses the latest completed archive of the same upstream key in this run
+        type: choice
+        options:
+        - rolling
+        - fixed
+        required: true
+        default: rolling
 env:
   CHANNEL: testing
 permissions:
@@ -83,11 +91,13 @@ jobs:
     - uses: hendrikmuhs/ccache-action@v1.2.22
       if: runner.os == 'Linux'
       with:
-        key: ${{ github.run_id }}-${{ matrix.slot }}
+        key: ${{ github.run_id }}-${{ inputs.layout == 'rolling' && matrix.donor || matrix.slot }}
         max-size: 50M
         verbose: 1
-        restore: ${{ inputs.phase == 'warm' }}
-        restore-keys: ${{ inputs.seed }}-${{ matrix.donor }}
+        restore: ${{ inputs.layout == 'rolling' || inputs.phase == 'warm' }}
+        restore-keys: '${{ inputs.layout == ''rolling'' && format(''{0}-{1}'', github.run_id, matrix.donor) || '''' }}
+
+          ${{ inputs.phase == ''warm'' && format(''{0}-{1}'', inputs.seed, matrix.donor) || '''' }}'
     - name: Apply finite-batch admission
       shell: bash
       run: 'ccache -p | grep -E ''max_size|cache_dir|read_only''
@@ -96,9 +106,10 @@ jobs:
 
         lscpu | grep -E ''CPU\(s\)|Core\(s\) per socket|Socket\(s\)|Model name''
 
-        if [[ "$POLICY" == finish ]]; then echo ''CCACHE_READONLY=true'' >> "$GITHUB_ENV"; fi'
+        if [[ "$POLICY" == finish && "$ADMIT" != true ]]; then echo ''CCACHE_READONLY=true'' >> "$GITHUB_ENV"; fi'
       env:
         POLICY: ${{ inputs.policy }}
+        ADMIT: ${{ inputs.layout == 'rolling' && matrix.slot != matrix.last }}
     - name: Install gcc-${{ matrix.toolchain.compiler.version }}
       if: matrix.toolchain.compiler.type == 'GCC'
       timeout-minutes: 15
@@ -250,7 +261,7 @@ jobs:
         '
     - name: Freeze dependency seed
       uses: actions/cache/save@v5
-      if: ${{ inputs.phase == 'cold' && inputs.policy == 'stock' && matrix.slot == matrix.donor }}
+      if: ${{ inputs.phase == 'cold' && inputs.policy == 'stock' && inputs.seed == 'none' && matrix.slot == matrix.donor }}
       with:
         path: ~/.conan2/p
         key: deps-${{ github.run_id }}-${{ matrix.slot }}

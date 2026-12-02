@@ -27,7 +27,8 @@
     "conan-args": "-c 'tools.build:compiler_executables={\"c\": \"clang-16\", \"cpp\": \"clang++-16\"}' -o '&:cxx_modules=False' -o '&:import_std=False' -o '&:std_format=False' -o '&:no_crtp=False' -o '&:contracts=gsl-lite' -o '&:freestanding=False'",
     "slot": "r00",
     "key": "ubuntu-22.04-fmtlib-gsl-lite-CLANG-libc++-Debug-16-20",
-    "donor": "r00"
+    "donor": "r00",
+    "last": "r00"
   },
   {
     "toolchain": {
@@ -57,7 +58,8 @@
     "conan-args": "-c 'tools.build:compiler_executables={\"c\": \"gcc-12\", \"cpp\": \"g++-12\"}' -o '&:cxx_modules=False' -o '&:import_std=False' -o '&:std_format=False' -o '&:no_crtp=False' -o '&:contracts=gsl-lite' -o '&:freestanding=False'",
     "slot": "r01",
     "key": "ubuntu-24.04-fmtlib-gsl-lite-GCC--Debug-12-20",
-    "donor": "r01"
+    "donor": "r01",
+    "last": "r01"
   },
   {
     "toolchain": {
@@ -87,7 +89,8 @@
     "conan-args": "-c 'tools.build:compiler_executables={\"c\": \"gcc-12\", \"cpp\": \"g++-12\"}' -o '&:cxx_modules=False' -o '&:import_std=False' -o '&:std_format=False' -o '&:no_crtp=False' -o '&:contracts=gsl-lite' -o '&:freestanding=False'",
     "slot": "r02",
     "key": "ubuntu-24.04-fmtlib-gsl-lite-GCC--Debug-12-23",
-    "donor": "r02"
+    "donor": "r02",
+    "last": "r02"
   },
   {
     "toolchain": {
@@ -117,7 +120,8 @@
     "conan-args": "-c 'tools.build:compiler_executables={\"c\": \"clang-16\", \"cpp\": \"clang++-16\"}' -o '&:cxx_modules=False' -o '&:import_std=False' -o '&:std_format=False' -o '&:no_crtp=False' -o '&:contracts=ms-gsl' -o '&:freestanding=False'",
     "slot": "r03",
     "key": "ubuntu-22.04-fmtlib-ms-gsl-CLANG-libc++-Debug-16-23",
-    "donor": "r03"
+    "donor": "r03",
+    "last": "r03"
   },
   {
     "toolchain": {
@@ -147,7 +151,8 @@
     "conan-args": "-c 'tools.build:compiler_executables={\"c\": \"/home/linuxbrew/.linuxbrew/bin/gcc-16\", \"cpp\": \"/home/linuxbrew/.linuxbrew/bin/g++-16\"}' -o '&:cxx_modules=False' -o '&:import_std=False' -o '&:std_format=False' -o '&:no_crtp=False' -o '&:contracts=std' -o '&:freestanding=False'",
     "slot": "r04",
     "key": "ubuntu-24.04-arm-fmtlib-std-GCC--Debug-16-26",
-    "donor": "r04"
+    "donor": "r04",
+    "last": "r04"
   },
   {
     "toolchain": {
@@ -177,7 +182,8 @@
     "conan-args": "-c 'tools.build:compiler_executables={\"c\": \"/home/linuxbrew/.linuxbrew/bin/gcc-15\", \"cpp\": \"/home/linuxbrew/.linuxbrew/bin/g++-15\"}' -o '&:cxx_modules=False' -o '&:import_std=False' -o '&:std_format=False' -o '&:no_crtp=True' -o '&:contracts=gsl-lite' -o '&:freestanding=False'",
     "slot": "r05",
     "key": "ubuntu-24.04-fmtlib-gsl-lite-GCC--Release-15-23",
-    "donor": "r05"
+    "donor": "r05",
+    "last": "r05"
   },
   {
     "toolchain": {
@@ -207,7 +213,8 @@
     "conan-args": "-c 'tools.build:compiler_executables={\"c\": \"gcc-14\", \"cpp\": \"g++-14\"}' -o '&:cxx_modules=False' -o '&:import_std=False' -o '&:std_format=False' -o '&:no_crtp=True' -o '&:contracts=none' -o '&:freestanding=False'",
     "slot": "r06",
     "key": "ubuntu-24.04-fmtlib-none-GCC--Release-14-23",
-    "donor": "r06"
+    "donor": "r06",
+    "last": "r06"
   },
   {
     "toolchain": {
@@ -237,7 +244,8 @@
     "conan-args": "-c 'tools.build:compiler_executables={\"c\": \"/home/linuxbrew/.linuxbrew/bin/gcc-16\", \"cpp\": \"/home/linuxbrew/.linuxbrew/bin/g++-16\"}' -o '&:cxx_modules=False' -o '&:import_std=False' -o '&:std_format=False' -o '&:no_crtp=True' -o '&:contracts=none' -o '&:freestanding=False'",
     "slot": "r07",
     "key": "ubuntu-24.04-fmtlib-none-GCC--Debug-16-23",
-    "donor": "r07"
+    "donor": "r07",
+    "last": "r07"
   },
   {
     "toolchain": {
@@ -267,7 +275,8 @@
     "conan-args": "-c 'tools.build:compiler_executables={\"c\": \"/home/linuxbrew/.linuxbrew/bin/gcc-16\", \"cpp\": \"/home/linuxbrew/.linuxbrew/bin/g++-16\"}' -o '&:cxx_modules=False' -o '&:import_std=False' -o '&:std_format=False' -o '&:no_crtp=True' -o '&:contracts=std' -o '&:freestanding=False'",
     "slot": "r08",
     "key": "ubuntu-24.04-fmtlib-std-GCC--Release-16-26",
-    "donor": "r08"
+    "donor": "r08",
+    "last": "r08"
   },
   {
     "toolchain": {
@@ -297,7 +306,8 @@
     "conan-args": "-c 'tools.build:compiler_executables={\"c\": \"clang-17\", \"cpp\": \"clang++-17\"}' -o '&:cxx_modules=False' -o '&:import_std=False' -o '&:std_format=True' -o '&:no_crtp=False' -o '&:contracts=gsl-lite' -o '&:freestanding=False'",
     "slot": "r09",
     "key": "ubuntu-24.04-std::format-gsl-lite-CLANG-libc++-Debug-17-20",
-    "donor": "r09"
+    "donor": "r09",
+    "last": "r32"
   },
   {
     "toolchain": {
@@ -327,7 +337,8 @@
     "conan-args": "-c 'tools.build:compiler_executables={\"c\": \"clang-18\", \"cpp\": \"clang++-18\"}' -o '&:cxx_modules=False' -o '&:import_std=False' -o '&:std_format=True' -o '&:no_crtp=False' -o '&:contracts=gsl-lite' -o '&:freestanding=False'",
     "slot": "r10",
     "key": "ubuntu-24.04-std::format-gsl-lite-CLANG-libc++-Debug-18-20",
-    "donor": "r10"
+    "donor": "r10",
+    "last": "r33"
   },
   {
     "toolchain": {
@@ -357,7 +368,8 @@
     "conan-args": "-c 'tools.build:compiler_executables={\"c\": \"clang-20\", \"cpp\": \"clang++-20\"}' -o '&:cxx_modules=False' -o '&:import_std=False' -o '&:std_format=True' -o '&:no_crtp=False' -o '&:contracts=gsl-lite' -o '&:freestanding=False'",
     "slot": "r11",
     "key": "ubuntu-24.04-std::format-gsl-lite-CLANG-libc++-Debug-20-20",
-    "donor": "r11"
+    "donor": "r11",
+    "last": "r34"
   },
   {
     "toolchain": {
@@ -387,7 +399,8 @@
     "conan-args": "-c 'tools.build:compiler_executables={\"c\": \"clang-21\", \"cpp\": \"clang++-21\"}' -o '&:cxx_modules=False' -o '&:import_std=False' -o '&:std_format=True' -o '&:no_crtp=False' -o '&:contracts=gsl-lite' -o '&:freestanding=False'",
     "slot": "r12",
     "key": "ubuntu-24.04-std::format-gsl-lite-CLANG-libc++-Debug-21-20",
-    "donor": "r12"
+    "donor": "r12",
+    "last": "r35"
   },
   {
     "toolchain": {
@@ -417,7 +430,8 @@
     "conan-args": "-c 'tools.build:compiler_executables={\"c\": \"clang-23\", \"cpp\": \"clang++-23\"}' -o '&:cxx_modules=False' -o '&:import_std=False' -o '&:std_format=True' -o '&:no_crtp=False' -o '&:contracts=gsl-lite' -o '&:freestanding=False'",
     "slot": "r13",
     "key": "ubuntu-24.04-arm-std::format-gsl-lite-CLANG-libc++-Debug-23-20",
-    "donor": "r13"
+    "donor": "r13",
+    "last": "r36"
   },
   {
     "toolchain": {
@@ -447,7 +461,8 @@
     "conan-args": "-c 'tools.build:compiler_executables={\"c\": \"clang-23\", \"cpp\": \"clang++-23\"}' -o '&:cxx_modules=False' -o '&:import_std=False' -o '&:std_format=True' -o '&:no_crtp=False' -o '&:contracts=gsl-lite' -o '&:freestanding=False'",
     "slot": "r14",
     "key": "ubuntu-24.04-std::format-gsl-lite-CLANG-libc++-Debug-23-20",
-    "donor": "r14"
+    "donor": "r14",
+    "last": "r37"
   },
   {
     "toolchain": {
@@ -477,7 +492,8 @@
     "conan-args": "-c 'tools.build:compiler_executables={\"c\": \"gcc-13\", \"cpp\": \"g++-13\"}' -o '&:cxx_modules=False' -o '&:import_std=False' -o '&:std_format=True' -o '&:no_crtp=False' -o '&:contracts=gsl-lite' -o '&:freestanding=False'",
     "slot": "r15",
     "key": "ubuntu-24.04-std::format-gsl-lite-GCC--Debug-13-20",
-    "donor": "r15"
+    "donor": "r15",
+    "last": "r15"
   },
   {
     "toolchain": {
@@ -507,7 +523,8 @@
     "conan-args": "-c 'tools.build:compiler_executables={\"c\": \"gcc-14\", \"cpp\": \"g++-14\"}' -o '&:cxx_modules=False' -o '&:import_std=False' -o '&:std_format=True' -o '&:no_crtp=False' -o '&:contracts=gsl-lite' -o '&:freestanding=False'",
     "slot": "r16",
     "key": "ubuntu-24.04-std::format-gsl-lite-GCC--Debug-14-20",
-    "donor": "r16"
+    "donor": "r16",
+    "last": "r16"
   },
   {
     "toolchain": {
@@ -537,7 +554,8 @@
     "conan-args": "-c 'tools.build:compiler_executables={\"c\": \"/home/linuxbrew/.linuxbrew/bin/gcc-15\", \"cpp\": \"/home/linuxbrew/.linuxbrew/bin/g++-15\"}' -o '&:cxx_modules=False' -o '&:import_std=False' -o '&:std_format=True' -o '&:no_crtp=False' -o '&:contracts=gsl-lite' -o '&:freestanding=False'",
     "slot": "r17",
     "key": "ubuntu-24.04-std::format-gsl-lite-GCC--Debug-15-20",
-    "donor": "r17"
+    "donor": "r17",
+    "last": "r17"
   },
   {
     "toolchain": {
@@ -567,7 +585,8 @@
     "conan-args": "-c 'tools.build:compiler_executables={\"c\": \"/home/linuxbrew/.linuxbrew/bin/gcc-16\", \"cpp\": \"/home/linuxbrew/.linuxbrew/bin/g++-16\"}' -o '&:cxx_modules=False' -o '&:import_std=False' -o '&:std_format=True' -o '&:no_crtp=False' -o '&:contracts=gsl-lite' -o '&:freestanding=False'",
     "slot": "r18",
     "key": "ubuntu-24.04-std::format-gsl-lite-GCC--Debug-16-20",
-    "donor": "r18"
+    "donor": "r18",
+    "last": "r18"
   },
   {
     "toolchain": {
@@ -597,7 +616,8 @@
     "conan-args": "-c 'tools.build:compiler_executables={\"c\": \"/home/linuxbrew/.linuxbrew/bin/gcc-16\", \"cpp\": \"/home/linuxbrew/.linuxbrew/bin/g++-16\"}' -o '&:cxx_modules=False' -o '&:import_std=False' -o '&:std_format=True' -o '&:no_crtp=False' -o '&:contracts=gsl-lite' -o '&:freestanding=False'",
     "slot": "r19",
     "key": "ubuntu-24.04-arm-std::format-gsl-lite-GCC--Debug-16-20",
-    "donor": "r19"
+    "donor": "r19",
+    "last": "r19"
   },
   {
     "toolchain": {
@@ -627,7 +647,8 @@
     "conan-args": "-c 'tools.build:compiler_executables={\"c\": \"gcc-13\", \"cpp\": \"g++-13\"}' -o '&:cxx_modules=False' -o '&:import_std=False' -o '&:std_format=True' -o '&:no_crtp=False' -o '&:contracts=ms-gsl' -o '&:freestanding=False'",
     "slot": "r20",
     "key": "ubuntu-24.04-std::format-ms-gsl-GCC--Debug-13-23",
-    "donor": "r20"
+    "donor": "r20",
+    "last": "r20"
   },
   {
     "toolchain": {
@@ -657,7 +678,8 @@
     "conan-args": "-c 'tools.build:compiler_executables={\"c\": \"/home/linuxbrew/.linuxbrew/bin/gcc-16\", \"cpp\": \"/home/linuxbrew/.linuxbrew/bin/g++-16\"}' -o '&:cxx_modules=False' -o '&:import_std=False' -o '&:std_format=True' -o '&:no_crtp=True' -o '&:contracts=none' -o '&:freestanding=False'",
     "slot": "r21",
     "key": "ubuntu-24.04-arm-std::format-none-GCC--Debug-16-23",
-    "donor": "r21"
+    "donor": "r21",
+    "last": "r21"
   },
   {
     "toolchain": {
@@ -687,7 +709,8 @@
     "conan-args": "-c 'tools.build:compiler_executables={\"c\": \"clang-20\", \"cpp\": \"clang++-20\"}' -o '&:cxx_modules=False' -o '&:import_std=True' -o '&:std_format=True' -o '&:no_crtp=False' -o '&:contracts=none' -o '&:freestanding=False'",
     "slot": "r22",
     "key": "ubuntu-24.04-std::format-none-CLANG-libc++-Debug-20-23",
-    "donor": "r22"
+    "donor": "r22",
+    "last": "r22"
   },
   {
     "toolchain": {
@@ -717,7 +740,8 @@
     "conan-args": "-c 'tools.build:compiler_executables={\"c\": \"clang-21\", \"cpp\": \"clang++-21\"}' -o '&:cxx_modules=False' -o '&:import_std=True' -o '&:std_format=True' -o '&:no_crtp=False' -o '&:contracts=none' -o '&:freestanding=False'",
     "slot": "r23",
     "key": "ubuntu-24.04-std::format-none-CLANG-libc++-Release-21-23",
-    "donor": "r23"
+    "donor": "r23",
+    "last": "r43"
   },
   {
     "toolchain": {
@@ -747,7 +771,8 @@
     "conan-args": "-c 'tools.build:compiler_executables={\"c\": \"clang-23\", \"cpp\": \"clang++-23\"}' -o '&:cxx_modules=False' -o '&:import_std=True' -o '&:std_format=True' -o '&:no_crtp=False' -o '&:contracts=none' -o '&:freestanding=False'",
     "slot": "r24",
     "key": "ubuntu-24.04-arm-std::format-none-CLANG-libc++-Debug-23-23",
-    "donor": "r24"
+    "donor": "r24",
+    "last": "r44"
   },
   {
     "toolchain": {
@@ -777,7 +802,8 @@
     "conan-args": "-c 'tools.build:compiler_executables={\"c\": \"clang-23\", \"cpp\": \"clang++-23\"}' -o '&:cxx_modules=False' -o '&:import_std=True' -o '&:std_format=True' -o '&:no_crtp=False' -o '&:contracts=none' -o '&:freestanding=False'",
     "slot": "r25",
     "key": "ubuntu-24.04-std::format-none-CLANG-libc++-Debug-23-23",
-    "donor": "r25"
+    "donor": "r25",
+    "last": "r39"
   },
   {
     "toolchain": {
@@ -807,7 +833,8 @@
     "conan-args": "-c 'tools.build:compiler_executables={\"c\": \"/home/linuxbrew/.linuxbrew/bin/gcc-15\", \"cpp\": \"/home/linuxbrew/.linuxbrew/bin/g++-15\"}' -o '&:cxx_modules=False' -o '&:import_std=True' -o '&:std_format=True' -o '&:no_crtp=False' -o '&:contracts=none' -o '&:freestanding=False'",
     "slot": "r26",
     "key": "ubuntu-24.04-std::format-none-GCC--Debug-15-23",
-    "donor": "r26"
+    "donor": "r26",
+    "last": "r26"
   },
   {
     "toolchain": {
@@ -837,7 +864,8 @@
     "conan-args": "-c 'tools.build:compiler_executables={\"c\": \"/home/linuxbrew/.linuxbrew/bin/gcc-16\", \"cpp\": \"/home/linuxbrew/.linuxbrew/bin/g++-16\"}' -o '&:cxx_modules=False' -o '&:import_std=True' -o '&:std_format=True' -o '&:no_crtp=False' -o '&:contracts=none' -o '&:freestanding=False'",
     "slot": "r27",
     "key": "ubuntu-24.04-std::format-none-GCC--Debug-16-23",
-    "donor": "r27"
+    "donor": "r27",
+    "last": "r27"
   },
   {
     "toolchain": {
@@ -867,7 +895,8 @@
     "conan-args": "-c 'tools.build:compiler_executables={\"c\": \"/home/linuxbrew/.linuxbrew/bin/gcc-16\", \"cpp\": \"/home/linuxbrew/.linuxbrew/bin/g++-16\"}' -o '&:cxx_modules=False' -o '&:import_std=True' -o '&:std_format=True' -o '&:no_crtp=False' -o '&:contracts=none' -o '&:freestanding=False'",
     "slot": "r28",
     "key": "ubuntu-24.04-arm-std::format-none-GCC--Release-16-23",
-    "donor": "r28"
+    "donor": "r28",
+    "last": "r28"
   },
   {
     "toolchain": {
@@ -897,7 +926,8 @@
     "conan-args": "-c 'tools.build:compiler_executables={\"c\": \"/home/linuxbrew/.linuxbrew/bin/gcc-16\", \"cpp\": \"/home/linuxbrew/.linuxbrew/bin/g++-16\"}' -o '&:cxx_modules=False' -o '&:import_std=True' -o '&:std_format=True' -o '&:no_crtp=False' -o '&:contracts=std' -o '&:freestanding=False'",
     "slot": "r29",
     "key": "ubuntu-24.04-std::format-std-GCC--Release-16-26",
-    "donor": "r29"
+    "donor": "r29",
+    "last": "r29"
   },
   {
     "toolchain": {
@@ -927,7 +957,8 @@
     "conan-args": "-c 'tools.build:compiler_executables={\"c\": \"/home/linuxbrew/.linuxbrew/bin/gcc-16\", \"cpp\": \"/home/linuxbrew/.linuxbrew/bin/g++-16\"}' -o '&:cxx_modules=False' -o '&:import_std=True' -o '&:std_format=True' -o '&:no_crtp=False' -o '&:contracts=std' -o '&:freestanding=False'",
     "slot": "r30",
     "key": "ubuntu-24.04-arm-std::format-std-GCC--Release-16-26",
-    "donor": "r30"
+    "donor": "r30",
+    "last": "r30"
   },
   {
     "toolchain": {
@@ -957,7 +988,8 @@
     "conan-args": "-c 'tools.build:compiler_executables={\"c\": \"clang-18\", \"cpp\": \"clang++-18\"}' -o '&:cxx_modules=False' -o '&:import_std=True' -o '&:std_format=True' -o '&:no_crtp=True' -o '&:contracts=none' -o '&:freestanding=False'",
     "slot": "r31",
     "key": "ubuntu-24.04-std::format-none-CLANG-libc++-Release-18-23",
-    "donor": "r31"
+    "donor": "r31",
+    "last": "r31"
   },
   {
     "toolchain": {
@@ -987,7 +1019,8 @@
     "conan-args": "-c 'tools.build:compiler_executables={\"c\": \"clang-17\", \"cpp\": \"clang++-17\"}' -o '&:cxx_modules=True' -o '&:import_std=False' -o '&:std_format=True' -o '&:no_crtp=False' -o '&:contracts=gsl-lite' -o '&:freestanding=False'",
     "slot": "r32",
     "key": "ubuntu-24.04-std::format-gsl-lite-CLANG-libc++-Debug-17-20",
-    "donor": "r09"
+    "donor": "r09",
+    "last": "r32"
   },
   {
     "toolchain": {
@@ -1017,7 +1050,8 @@
     "conan-args": "-c 'tools.build:compiler_executables={\"c\": \"clang-18\", \"cpp\": \"clang++-18\"}' -o '&:cxx_modules=True' -o '&:import_std=False' -o '&:std_format=True' -o '&:no_crtp=False' -o '&:contracts=gsl-lite' -o '&:freestanding=False'",
     "slot": "r33",
     "key": "ubuntu-24.04-std::format-gsl-lite-CLANG-libc++-Debug-18-20",
-    "donor": "r10"
+    "donor": "r10",
+    "last": "r33"
   },
   {
     "toolchain": {
@@ -1047,7 +1081,8 @@
     "conan-args": "-c 'tools.build:compiler_executables={\"c\": \"clang-20\", \"cpp\": \"clang++-20\"}' -o '&:cxx_modules=True' -o '&:import_std=False' -o '&:std_format=True' -o '&:no_crtp=False' -o '&:contracts=gsl-lite' -o '&:freestanding=False'",
     "slot": "r34",
     "key": "ubuntu-24.04-std::format-gsl-lite-CLANG-libc++-Debug-20-20",
-    "donor": "r11"
+    "donor": "r11",
+    "last": "r34"
   },
   {
     "toolchain": {
@@ -1077,7 +1112,8 @@
     "conan-args": "-c 'tools.build:compiler_executables={\"c\": \"clang-21\", \"cpp\": \"clang++-21\"}' -o '&:cxx_modules=True' -o '&:import_std=False' -o '&:std_format=True' -o '&:no_crtp=False' -o '&:contracts=gsl-lite' -o '&:freestanding=False'",
     "slot": "r35",
     "key": "ubuntu-24.04-std::format-gsl-lite-CLANG-libc++-Debug-21-20",
-    "donor": "r12"
+    "donor": "r12",
+    "last": "r35"
   },
   {
     "toolchain": {
@@ -1107,7 +1143,8 @@
     "conan-args": "-c 'tools.build:compiler_executables={\"c\": \"clang-23\", \"cpp\": \"clang++-23\"}' -o '&:cxx_modules=True' -o '&:import_std=False' -o '&:std_format=True' -o '&:no_crtp=False' -o '&:contracts=gsl-lite' -o '&:freestanding=False'",
     "slot": "r36",
     "key": "ubuntu-24.04-arm-std::format-gsl-lite-CLANG-libc++-Debug-23-20",
-    "donor": "r13"
+    "donor": "r13",
+    "last": "r36"
   },
   {
     "toolchain": {
@@ -1137,7 +1174,8 @@
     "conan-args": "-c 'tools.build:compiler_executables={\"c\": \"clang-23\", \"cpp\": \"clang++-23\"}' -o '&:cxx_modules=True' -o '&:import_std=False' -o '&:std_format=True' -o '&:no_crtp=False' -o '&:contracts=gsl-lite' -o '&:freestanding=False'",
     "slot": "r37",
     "key": "ubuntu-24.04-std::format-gsl-lite-CLANG-libc++-Debug-23-20",
-    "donor": "r14"
+    "donor": "r14",
+    "last": "r37"
   },
   {
     "toolchain": {
@@ -1167,7 +1205,8 @@
     "conan-args": "-c 'tools.build:compiler_executables={\"c\": \"clang-20\", \"cpp\": \"clang++-20\"}' -o '&:cxx_modules=True' -o '&:import_std=False' -o '&:std_format=True' -o '&:no_crtp=True' -o '&:contracts=gsl-lite' -o '&:freestanding=False'",
     "slot": "r38",
     "key": "ubuntu-24.04-std::format-gsl-lite-CLANG-libc++-Debug-20-23",
-    "donor": "r38"
+    "donor": "r38",
+    "last": "r38"
   },
   {
     "toolchain": {
@@ -1197,7 +1236,8 @@
     "conan-args": "-c 'tools.build:compiler_executables={\"c\": \"clang-23\", \"cpp\": \"clang++-23\"}' -o '&:cxx_modules=True' -o '&:import_std=False' -o '&:std_format=True' -o '&:no_crtp=True' -o '&:contracts=none' -o '&:freestanding=False'",
     "slot": "r39",
     "key": "ubuntu-24.04-std::format-none-CLANG-libc++-Debug-23-23",
-    "donor": "r25"
+    "donor": "r25",
+    "last": "r39"
   },
   {
     "toolchain": {
@@ -1227,7 +1267,8 @@
     "conan-args": "-c 'tools.build:compiler_executables={\"c\": \"clang-20\", \"cpp\": \"clang++-20\"}' -o '&:cxx_modules=True' -o '&:import_std=True' -o '&:std_format=True' -o '&:no_crtp=False' -o '&:contracts=none' -o '&:freestanding=False'",
     "slot": "r40",
     "key": "ubuntu-24.04-std::format-none-CLANG-libc++-Release-20-23",
-    "donor": "r40"
+    "donor": "r40",
+    "last": "r40"
   },
   {
     "toolchain": {
@@ -1257,7 +1298,8 @@
     "conan-args": "-c 'tools.build:compiler_executables={\"c\": \"clang-23\", \"cpp\": \"clang++-23\"}' -o '&:cxx_modules=True' -o '&:import_std=True' -o '&:std_format=True' -o '&:no_crtp=False' -o '&:contracts=none' -o '&:freestanding=False'",
     "slot": "r41",
     "key": "ubuntu-24.04-std::format-none-CLANG-libc++-Release-23-23",
-    "donor": "r41"
+    "donor": "r41",
+    "last": "r41"
   },
   {
     "toolchain": {
@@ -1287,7 +1329,8 @@
     "conan-args": "-c 'tools.build:compiler_executables={\"c\": \"clang-18\", \"cpp\": \"clang++-18\"}' -o '&:cxx_modules=True' -o '&:import_std=True' -o '&:std_format=True' -o '&:no_crtp=True' -o '&:contracts=none' -o '&:freestanding=False'",
     "slot": "r42",
     "key": "ubuntu-24.04-std::format-none-CLANG-libc++-Debug-18-23",
-    "donor": "r42"
+    "donor": "r42",
+    "last": "r42"
   },
   {
     "toolchain": {
@@ -1317,7 +1360,8 @@
     "conan-args": "-c 'tools.build:compiler_executables={\"c\": \"clang-21\", \"cpp\": \"clang++-21\"}' -o '&:cxx_modules=True' -o '&:import_std=True' -o '&:std_format=True' -o '&:no_crtp=True' -o '&:contracts=none' -o '&:freestanding=False'",
     "slot": "r43",
     "key": "ubuntu-24.04-std::format-none-CLANG-libc++-Release-21-23",
-    "donor": "r23"
+    "donor": "r23",
+    "last": "r43"
   },
   {
     "toolchain": {
@@ -1347,6 +1391,7 @@
     "conan-args": "-c 'tools.build:compiler_executables={\"c\": \"clang-23\", \"cpp\": \"clang++-23\"}' -o '&:cxx_modules=True' -o '&:import_std=True' -o '&:std_format=True' -o '&:no_crtp=True' -o '&:contracts=none' -o '&:freestanding=False'",
     "slot": "r44",
     "key": "ubuntu-24.04-arm-std::format-none-CLANG-libc++-Debug-23-23",
-    "donor": "r24"
+    "donor": "r24",
+    "last": "r44"
   }
 ]
