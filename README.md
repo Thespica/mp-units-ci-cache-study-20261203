@@ -8,3 +8,5 @@ The rolling experiment keeps those key boundaries. A new job can restore a compl
 * **finish** applies a finite-batch admission rule. A configuration with a later sibling in the submitted matrix can write normally. The last configuration for a key uses native ccache read-only mode, including lookups. Parallel jobs can finish in a different order. The experiment includes compilation, checks, and cache action overhead. This rule optimizes for a finite horizon. It does not implement the paper's full planner or account for the value of newly compiled objects to future workflows.
 
 The initial cold stock run produces the frozen input archives and performs additional dependency uploads. Use separate rolling stock and finish runs for the elapsed-time comparison. Elapsed time runs from workflow creation to final job completion. Summed runner time and the summed Conan create step measure different quantities. Upstream build steps carry the MIT notice at the top of the workflow. No package publication step is run.
+
+[Measured results and compiler key audit](RESULTS.md)
