@@ -79,7 +79,21 @@ jobs:
       shell: bash
       run: 'ccache -z
 
-        echo "CCACHE_LOGFILE=$RUNNER_TEMP/compiler-requests.log" >> "$GITHUB_ENV"'
+        echo "CCACHE_LOGFILE=$RUNNER_TEMP/compiler-requests.log" >> "$GITHUB_ENV"
+
+        python3 - <<''PY''
+
+        from pathlib import Path
+
+        import json,subprocess
+
+        cache=Path(subprocess.check_output([''ccache'',''-k'',''cache_dir''],text=True).strip())
+
+        seed=sorted(''''.join(p.relative_to(cache).parts)[:-1] for p in cache.rglob(''*R'') if p.is_file())
+
+        print(''STUDY_INITIAL_RESULTS=''+json.dumps(seed,separators=('','','':'')))
+
+        PY'
     - name: Install gcc-${{ matrix.toolchain.compiler.version }}
       if: matrix.toolchain.compiler.type == 'GCC'
       timeout-minutes: 15
