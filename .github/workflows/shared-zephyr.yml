@@ -1,0 +1,40 @@
+name: Zephyr shared compiler cache
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  compare:
+    strategy:
+      fail-fast: false
+      matrix:
+        sequence: [stock-first, method-first]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 48
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          path: harness
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: zephyrproject-rtos/example-application
+          ref: f0538369d6c4c68760dc57fd73437f8e1e0ea70d
+          path: example-application
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - uses: zephyrproject-rtos/action-zephyr-setup@be8136a8bba01580485d98b7ad2d32477c36a49a
+        with:
+          app-path: example-application
+          toolchains: arm-zephyr-eabi
+          ccache-cache-key: zephyr-${{ github.run_id }}-${{ matrix.sequence }}
+      - name: Run both pairs of upstream Twister commands
+        working-directory: example-application
+        run: python ../harness/study/zephyr.py ${{ matrix.sequence }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: zephyr-${{ matrix.sequence }}
+          path: example-application/study-results/
+
