@@ -20,6 +20,11 @@ for arm in seq.split("-"):
     pool=root/"pools"/arm;pool.mkdir(parents=True)
     env=dict(base_env,CCACHE_DIR=str(pool),CCACHE_MAXSIZE=capacity)
     order=list(opts);driver="ccache gcc";stages=[]
+    single=os.getenv("STUDY_SINGLE_CONFIG")
+    if single:
+        assert arm=="stock" and single in opts
+        order=[single]
+
     if arm=="planned":
         # The intervention stays identical in the roomy negative control.
         order,admission=choose(order,7163*1024,True)
@@ -59,7 +64,7 @@ for arm in seq.split("-"):
     rows.append(r);(out/"rows.json").write_text(json.dumps(rows,indent=2))
     print("ARM",arm,round(r["seconds"],2),flush=True)
 expected={s["config"]:s["hashes"] for s in rows[0]["stages"]}
-assert len({tuple(sorted(v.items())) for v in expected.values()})==4
+assert len({tuple(sorted(v.items())) for v in expected.values()})==(1 if os.getenv("STUDY_SINGLE_CONFIG") else 4)
 for r in rows[1:]:
     assert expected=={s["config"]:s["hashes"] for s in r["stages"]}
 
