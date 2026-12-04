@@ -19,7 +19,8 @@ for arm in arms:
         elapsed=time.monotonic()-before
         data=json.loads(Path("twister-out/twister.json").read_text())
         cases=sorted((t["name"],t["platform"],t["status"]) for t in data["testsuites"])
-        assert cases and all(t[2] in ("passed","filtered","skipped","built") for t in cases),cases
+        assert len(cases)==4 and all(t[2] in ("passed","not run") for t in cases),cases
+        assert sum(t[2]=="passed" for t in cases)==(2 if stage=="tests" else 0),cases
         stages.append(dict(stage=stage,seconds=elapsed,cases=cases,stats=stats(env)))
         shutil.copyfile("twister-out/twister.json",out/(arm+"-"+stage+".json"))
     rows.append(dict(arm=arm,seconds=time.monotonic()-start,stages=stages))
