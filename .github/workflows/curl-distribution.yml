@@ -1,0 +1,83 @@
+name: Curl Ubuntu packaging flags at 50 MB
+'on': workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  paired:
+    name: ${{ matrix.label }}
+    runs-on: ubuntu-22.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+        - label: distribution50-1
+          seq: stock-planned
+          jobs: 4
+          cap: 50M
+          trace: 'no'
+        - label: distribution50-2
+          seq: planned-stock
+          jobs: 4
+          cap: 50M
+          trace: 'no'
+        - label: distribution50-3
+          seq: stock-planned
+          jobs: 4
+          cap: 50M
+          trace: 'no'
+        - label: distribution50-4
+          seq: planned-stock
+          jobs: 4
+          cap: 50M
+          trace: 'no'
+        - label: distribution512-1
+          seq: stock-planned
+          jobs: 4
+          cap: 512M
+          trace: 'no'
+        - label: distribution512-2
+          seq: planned-stock
+          jobs: 4
+          cap: 512M
+          trace: 'no'
+    timeout-minutes: 44
+    steps:
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        persist-credentials: false
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        repository: curl/curl
+        ref: efd5d49b521ab840e061b2315fe7c17bac4dbfd2
+        path: src
+        persist-credentials: false
+    - name: Prepare the upstream checkout
+      run: 'sudo apt-get -qq update
+
+        sudo apt-get install -y autoconf automake libtool pkg-config libssl-dev libssh-dev libc-ares-dev libpsl-dev zlib1g-dev ccache
+
+        mkdir -p reports
+
+        (date -u; uname -a; lscpu; free -h; gcc --version; ccache --version; git -C src rev-parse HEAD) > reports/environment.txt
+
+        cd src
+
+        autoreconf -fi
+
+        '
+    - name: Build and verify the four configurations for every strategy
+      run: 'export CFLAGS="$(dpkg-buildflags --get CFLAGS)"
+
+        export CPPFLAGS="$(dpkg-buildflags --get CPPFLAGS)"
+
+        export LDFLAGS="$(dpkg-buildflags --get LDFLAGS)"
+
+        dpkg-buildflags --status > reports/distribution-flags.txt 2>&1
+
+        python3 study/curl_batch.py ${{ matrix.seq }} ${{ matrix.jobs }} ${{ matrix.cap }} ${{ matrix.trace }}'
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      if: always()
+      with:
+        name: curl-${{ matrix.label }}
+        path: reports
+        retention-days: 7
