@@ -7,6 +7,8 @@ study=Path(__file__).resolve().parent
 seq,threads,capacity,trace=sys.argv[1:]
 opts={"base":[],"no-proxy":["--disable-proxy"],"libssh":["--with-libssh"],"cares":["--enable-ares"]}
 base_env=dict(os.environ,CCACHE_COMPILERCHECK="content",CCACHE_BASEDIR=str(root),LC_ALL="C",SOURCE_DATE_EPOCH="1700000000")
+if os.getenv("STUDY_PRESERVE_COMPILER_PATHS"):
+    base_env.pop("CCACHE_BASEDIR",None)
 rows=[]
 def run(cmd,env,cwd,log):
     with log.open("ab") as f:
