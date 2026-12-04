@@ -1,0 +1,53 @@
+name: Curl whole workflow elapsed
+permissions:
+  contents: read
+jobs:
+  paired:
+    name: Four curl configurations
+    runs-on: ubuntu-22.04
+    timeout-minutes: 44
+    steps:
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        persist-credentials: false
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        repository: curl/curl
+        ref: efd5d49b521ab840e061b2315fe7c17bac4dbfd2
+        path: src
+        persist-credentials: false
+    - name: Prepare the upstream checkout
+      run: 'sudo apt-get -qq update
+
+        sudo apt-get install -y autoconf automake libtool pkg-config libssl-dev libssh-dev libc-ares-dev libpsl-dev zlib1g-dev ccache
+
+        mkdir -p reports
+
+        (date -u; uname -a; lscpu; free -h; gcc --version; ccache --version; git -C src rev-parse HEAD) > reports/environment.txt
+
+        cd src
+
+        autoreconf -fi
+
+        '
+    - name: Build and verify the four configurations for every strategy
+      run: python3 study/curl_batch.py ${{ inputs.arm }} 4 7163Ki no
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      if: always()
+      with:
+        name: whole-${{ inputs.arm }}-${{ inputs.trial }}
+        path: reports
+        retention-days: 7
+run-name: whole curl ${{ inputs.arm }} ${{ inputs.trial }}
+'on':
+  workflow_dispatch:
+    inputs:
+      arm:
+        type: choice
+        required: true
+        options:
+        - stock
+        - planned
+      trial:
+        type: string
+        required: true
