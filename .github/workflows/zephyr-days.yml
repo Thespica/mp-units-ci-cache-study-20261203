@@ -1,0 +1,257 @@
+name: Zephyr archive retention across six upstream CI days
+'on': workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  nov26:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 48
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      with: &id001
+        path: harness
+        persist-credentials: false
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      with: &id002
+        repository: zephyrproject-rtos/example-application
+        ref: f0538369d6c4c68760dc57fd73437f8e1e0ea70d
+        path: example-application
+        persist-credentials: false
+    - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+      with: &id003
+        python-version: '3.12'
+    - name: Select recorded upstream West revision
+      run: 'sed ''s/revision: main/revision: b6db3ef6b7e39ce6bf200c4a4bb6da336ce7051d/'' example-application/west.yml > example-application/study-west.yml
+
+        '
+    - uses: zephyrproject-rtos/action-zephyr-setup@be8136a8bba01580485d98b7ad2d32477c36a49a
+      with:
+        manifest-file-name: study-west.yml
+        app-path: example-application
+        toolchains: arm-zephyr-eabi
+        enable-ccache: 'false'
+    - name: Run the eight upstream build instances
+      working-directory: example-application
+      run: python ../harness/study/zephyr_day.py stock nov26
+    - name: Save compiler cache for next day
+      uses: actions/cache/save@v5
+      with:
+        path: ${{ env.CCACHE_DIR }}
+        key: zday-${{ github.run_id }}-nov26-plain
+    name: nov26
+  nov27:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 48
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      with: *id001
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      with: *id002
+    - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+      with: *id003
+    - name: Select recorded upstream West revision
+      run: 'sed ''s/revision: main/revision: 17bf798be778141eac04c61fae6633a14019069d/'' example-application/west.yml > example-application/study-west.yml
+
+        '
+    - uses: zephyrproject-rtos/action-zephyr-setup@be8136a8bba01580485d98b7ad2d32477c36a49a
+      with:
+        manifest-file-name: study-west.yml
+        app-path: example-application
+        toolchains: arm-zephyr-eabi
+        enable-ccache: 'false'
+    - name: Restore previous day compiler cache
+      uses: actions/cache/restore@v5
+      with:
+        path: ${{ env.CCACHE_DIR }}
+        key: zday-${{ github.run_id }}-nov26-plain
+        fail-on-cache-miss: 'true'
+    - name: Run the eight upstream build instances
+      working-directory: example-application
+      run: python ../harness/study/zephyr_day.py stock nov27
+    - name: Save compiler cache for next day
+      uses: actions/cache/save@v5
+      with:
+        path: ${{ env.CCACHE_DIR }}
+        key: zday-${{ github.run_id }}-nov27-plain
+    name: nov27
+    needs: nov26
+  nov28:
+    strategy:
+      fail-fast: false
+      matrix:
+        policy:
+        - stock
+        - retain
+        rep:
+        - a
+        - b
+    runs-on: ubuntu-24.04
+    timeout-minutes: 48
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      with: *id001
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      with: *id002
+    - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+      with: *id003
+    - name: Select recorded upstream West revision
+      run: 'sed ''s/revision: main/revision: bc833f469ee653b7755881b8850792a4e14bacbb/'' example-application/west.yml > example-application/study-west.yml
+
+        '
+    - uses: zephyrproject-rtos/action-zephyr-setup@be8136a8bba01580485d98b7ad2d32477c36a49a
+      with:
+        manifest-file-name: study-west.yml
+        app-path: example-application
+        toolchains: arm-zephyr-eabi
+        enable-ccache: 'false'
+    - name: Restore previous day compiler cache
+      uses: actions/cache/restore@v5
+      with:
+        path: ${{ env.CCACHE_DIR }}
+        key: zday-${{ github.run_id }}-nov27-plain
+        fail-on-cache-miss: 'true'
+    - name: Run the eight upstream build instances
+      working-directory: example-application
+      run: python ../harness/study/zephyr_day.py ${{ matrix.policy }} nov28
+    - name: Save compiler cache for next day
+      uses: actions/cache/save@v5
+      with:
+        path: ${{ env.CCACHE_DIR }}
+        key: zday-${{ github.run_id }}-nov28-${{ matrix.policy }}-${{ matrix.rep }}
+    name: nov28-${{ matrix.policy }}-${{ matrix.rep }}
+    needs: nov27
+  nov29:
+    strategy:
+      fail-fast: false
+      matrix:
+        policy:
+        - stock
+        - retain
+        rep:
+        - a
+        - b
+    runs-on: ubuntu-24.04
+    timeout-minutes: 48
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      with: *id001
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      with: *id002
+    - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+      with: *id003
+    - name: Select recorded upstream West revision
+      run: 'sed ''s/revision: main/revision: add26c03d61f469481fefca6256da82a3aff831a/'' example-application/west.yml > example-application/study-west.yml
+
+        '
+    - uses: zephyrproject-rtos/action-zephyr-setup@be8136a8bba01580485d98b7ad2d32477c36a49a
+      with:
+        manifest-file-name: study-west.yml
+        app-path: example-application
+        toolchains: arm-zephyr-eabi
+        enable-ccache: 'false'
+    - name: Restore previous day compiler cache
+      uses: actions/cache/restore@v5
+      with:
+        path: ${{ env.CCACHE_DIR }}
+        key: zday-${{ github.run_id }}-nov28-${{ matrix.policy }}-${{ matrix.rep }}
+        fail-on-cache-miss: 'true'
+    - name: Run the eight upstream build instances
+      working-directory: example-application
+      run: python ../harness/study/zephyr_day.py ${{ matrix.policy }} nov29
+    - name: Save compiler cache for next day
+      uses: actions/cache/save@v5
+      with:
+        path: ${{ env.CCACHE_DIR }}
+        key: zday-${{ github.run_id }}-nov29-${{ matrix.policy }}-${{ matrix.rep }}
+    name: nov29-${{ matrix.policy }}-${{ matrix.rep }}
+    needs: nov28
+  nov30:
+    strategy:
+      fail-fast: false
+      matrix:
+        policy:
+        - stock
+        - retain
+        rep:
+        - a
+        - b
+    runs-on: ubuntu-24.04
+    timeout-minutes: 48
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      with: *id001
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      with: *id002
+    - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+      with: *id003
+    - name: Select recorded upstream West revision
+      run: 'sed ''s/revision: main/revision: add26c03d61f469481fefca6256da82a3aff831a/'' example-application/west.yml > example-application/study-west.yml
+
+        '
+    - uses: zephyrproject-rtos/action-zephyr-setup@be8136a8bba01580485d98b7ad2d32477c36a49a
+      with:
+        manifest-file-name: study-west.yml
+        app-path: example-application
+        toolchains: arm-zephyr-eabi
+        enable-ccache: 'false'
+    - name: Restore previous day compiler cache
+      uses: actions/cache/restore@v5
+      with:
+        path: ${{ env.CCACHE_DIR }}
+        key: zday-${{ github.run_id }}-nov29-${{ matrix.policy }}-${{ matrix.rep }}
+        fail-on-cache-miss: 'true'
+    - name: Run the eight upstream build instances
+      working-directory: example-application
+      run: python ../harness/study/zephyr_day.py ${{ matrix.policy }} nov30
+    - name: Save compiler cache for next day
+      uses: actions/cache/save@v5
+      with:
+        path: ${{ env.CCACHE_DIR }}
+        key: zday-${{ github.run_id }}-nov30-${{ matrix.policy }}-${{ matrix.rep }}
+    name: nov30-${{ matrix.policy }}-${{ matrix.rep }}
+    needs: nov29
+  dec01:
+    strategy:
+      fail-fast: false
+      matrix:
+        policy:
+        - stock
+        - retain
+        rep:
+        - a
+        - b
+    runs-on: ubuntu-24.04
+    timeout-minutes: 48
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      with: *id001
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      with: *id002
+    - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+      with: *id003
+    - name: Select recorded upstream West revision
+      run: 'sed ''s/revision: main/revision: 9146f5a92f7b111feed863ff61762331806f378b/'' example-application/west.yml > example-application/study-west.yml
+
+        '
+    - uses: zephyrproject-rtos/action-zephyr-setup@be8136a8bba01580485d98b7ad2d32477c36a49a
+      with:
+        manifest-file-name: study-west.yml
+        app-path: example-application
+        toolchains: arm-zephyr-eabi
+        enable-ccache: 'false'
+    - name: Restore previous day compiler cache
+      uses: actions/cache/restore@v5
+      with:
+        path: ${{ env.CCACHE_DIR }}
+        key: zday-${{ github.run_id }}-nov30-${{ matrix.policy }}-${{ matrix.rep }}
+        fail-on-cache-miss: 'true'
+    - name: Run the eight upstream build instances
+      working-directory: example-application
+      run: python ../harness/study/zephyr_day.py ${{ matrix.policy }} dec01
+    - name: Save compiler cache for next day
+      uses: actions/cache/save@v5
+      with:
+        path: ${{ env.CCACHE_DIR }}
+        key: zday-${{ github.run_id }}-dec01-${{ matrix.policy }}-${{ matrix.rep }}
+    name: dec01-${{ matrix.policy }}-${{ matrix.rep }}
+    needs: nov30
