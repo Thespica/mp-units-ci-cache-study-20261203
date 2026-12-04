@@ -1,0 +1,148 @@
+name: wolfSSL equal-count cache bypass comparison
+'on': workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  compare:
+    name: ${{ matrix.pr }} ${{ matrix.first }} ${{ matrix.second }}/${{ matrix.rep }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+        - pr: pr1
+          ref: 8430c7f298d44ed23efb60ac4635fb8b240432e2
+          first: random
+          second: matched
+          rep: r1
+        - pr: pr1
+          ref: 8430c7f298d44ed23efb60ac4635fb8b240432e2
+          first: matched
+          second: random
+          rep: r1
+        - pr: pr2
+          ref: 0af88ae009a15e6c425f2068d478005433d6bc2e
+          first: random
+          second: matched
+          rep: r1
+        - pr: pr2
+          ref: 0af88ae009a15e6c425f2068d478005433d6bc2e
+          first: matched
+          second: random
+          rep: r1
+        - pr: pr1
+          ref: 8430c7f298d44ed23efb60ac4635fb8b240432e2
+          first: all
+          second: bypass
+          rep: r1
+        - pr: pr1
+          ref: 8430c7f298d44ed23efb60ac4635fb8b240432e2
+          first: bypass
+          second: all
+          rep: r1
+        - pr: pr1
+          ref: 8430c7f298d44ed23efb60ac4635fb8b240432e2
+          first: stock
+          second: end
+          rep: r2
+        - pr: pr1
+          ref: 8430c7f298d44ed23efb60ac4635fb8b240432e2
+          first: bypass
+          second: end
+          rep: r2
+        - pr: pr1
+          ref: 8430c7f298d44ed23efb60ac4635fb8b240432e2
+          first: stock
+          second: end
+          rep: r3
+        - pr: pr1
+          ref: 8430c7f298d44ed23efb60ac4635fb8b240432e2
+          first: bypass
+          second: end
+          rep: r3
+        - pr: pr2
+          ref: 0af88ae009a15e6c425f2068d478005433d6bc2e
+          first: all
+          second: bypass
+          rep: r1
+        - pr: pr2
+          ref: 0af88ae009a15e6c425f2068d478005433d6bc2e
+          first: bypass
+          second: all
+          rep: r1
+        - pr: pr2
+          ref: 0af88ae009a15e6c425f2068d478005433d6bc2e
+          first: stock
+          second: end
+          rep: r2
+        - pr: pr2
+          ref: 0af88ae009a15e6c425f2068d478005433d6bc2e
+          first: bypass
+          second: end
+          rep: r2
+        - pr: pr2
+          ref: 0af88ae009a15e6c425f2068d478005433d6bc2e
+          first: stock
+          second: end
+          rep: r3
+        - pr: pr2
+          ref: 0af88ae009a15e6c425f2068d478005433d6bc2e
+          first: bypass
+          second: end
+          rep: r3
+    steps:
+    - uses: actions/checkout@v5
+      with:
+        path: harness
+        persist-credentials: false
+    - uses: actions/checkout@v5
+      with:
+        repository: wolfSSL/wolfssl
+        ref: ${{ matrix.ref }}
+        path: study/src
+        persist-credentials: false
+    - name: Install build and test dependencies
+      shell: bash
+      run: "if ! command -v ccache || ! command -v bwrap || ! command -v libtoolize; then\n  sudo apt-get -qq update\n  sudo apt-get -qy install autoconf automake libtool build-essential bubblewrap ccache\n\
+        fi\nsudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true\ncommand -v bwrap\nbwrap --unshare-net --dev-bind / / true\nccache --version | head -1\ngcc --version | head -1\necho /usr/lib/ccache\
+        \ >> \"$GITHUB_PATH\"\n"
+    - name: Reset worktree and cache for first arm
+      if: matrix.first != 'end'
+      run: python3 harness/iter2/ci_matched.py prepare
+    - name: Restore scheduled seed for first arm
+      if: matrix.first != 'end'
+      uses: actions/cache/restore@v5
+      with:
+        path: study/cache
+        key: wolf-psk-native-47293233616-1
+        fail-on-cache-miss: true
+    - name: Run five upstream configurations and tests for first arm
+      if: matrix.first != 'end'
+      run: python3 harness/iter2/ci_matched.py build ${{ matrix.first }}
+    - name: Reset worktree and cache for second arm
+      if: matrix.second != 'end'
+      run: python3 harness/iter2/ci_matched.py prepare
+    - name: Restore scheduled seed for second arm
+      if: matrix.second != 'end'
+      uses: actions/cache/restore@v5
+      with:
+        path: study/cache
+        key: wolf-psk-native-47293233616-1
+        fail-on-cache-miss: true
+    - name: Run five upstream configurations and tests for second arm
+      if: matrix.second != 'end'
+      run: python3 harness/iter2/ci_matched.py build ${{ matrix.second }}
+    - name: Compare all ELF binaries and static archives
+      run: python3 harness/iter2/ci_matched.py audit ${{ matrix.first }} ${{ matrix.second }}
+    - uses: actions/upload-artifact@v6
+      if: always()
+      with:
+        name: ${{ matrix.pr }}-${{ matrix.first }}-${{ matrix.second }}-${{ matrix.rep }}
+        path: 'study/results
+
+          study/src/build-*/make-check.log
+
+          study/src/build-*/test-suite.log
+
+          '
