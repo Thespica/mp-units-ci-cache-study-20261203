@@ -5,7 +5,8 @@ root=Path.cwd();src=root/"src";study=root/"study";out=root/"mp-results";out.mkdi
 base="1ce469ac799f7ec5ebcdb19ecc58c2ecf4399fd6";head="f2d8a918527b80bee9874ef6c9c173a5a88e84ac"
 std,seq=sys.argv[1:3]
 if sys.argv[3:]==['earlier']:
-    base,head='8cba6ba89c96982b0c13ba101ace54d348d932b0',base; configs=json.loads((root/"matrix-46895172595.json").read_text())
+    base,head='8cba6ba89c96982b0c13ba101ace54d348d932b0',base
+configs=json.loads((root/"matrix-46895172595.json").read_text())
 r=next(v for v in configs if v["toolchain"]["compiler"]["type"]=="GCC" and v["toolchain"]["compiler"]["version"]==13 and str(v["std"])==std)
 import shlex
 settings=shlex.split(r["conan-settings"])+["-c","tools.cmake.cmaketoolchain:generator=Ninja Multi-Config","-c","user.mp-units.build:all=True","-c","tools.build:jobs=4"]+shlex.split(r["conan-args"])
