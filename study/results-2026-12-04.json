@@ -1,0 +1,833 @@
+{
+  "curl": {
+    "roomy": {
+      "stock": {
+        "seconds": 176.21833446200003,
+        "plan": 0.00010062400002652794,
+        "build": 129.20458674450006,
+        "hits": 934.0,
+        "miss": 1086.0,
+        "cleanups": 0.0,
+        "paired_improvements": [
+          0.0,
+          0.0
+        ],
+        "ratio_improvement": 0.0
+      },
+      "planned": {
+        "seconds": 176.20672928399995,
+        "plan": 0.15768015150003123,
+        "build": 128.89329913700004,
+        "hits": 934.0,
+        "miss": 1086.0,
+        "cleanups": 0.0,
+        "paired_improvements": [
+          0.656,
+          -0.65
+        ],
+        "ratio_improvement": 0.00658568135688542
+      }
+    },
+    "serial": {
+      "stock": {
+        "seconds": 367.83649582649997,
+        "plan": 8.283900002936662e-05,
+        "build": 322.4881760565,
+        "hits": 190.0,
+        "miss": 1830.0,
+        "cleanups": 210.5,
+        "paired_improvements": [
+          0.0,
+          0.0
+        ],
+        "ratio_improvement": 0.0
+      },
+      "planned": {
+        "seconds": 308.22350037350003,
+        "plan": 0.10717534850002153,
+        "build": 266.46456636399995,
+        "hits": 934.0,
+        "miss": 1086.0,
+        "cleanups": 0.0,
+        "paired_improvements": [
+          20.913,
+          10.998
+        ],
+        "ratio_improvement": 16.206384121579397
+      }
+    },
+    "tight": {
+      "stock": {
+        "seconds": 172.40570653733334,
+        "plan": 8.384250000403881e-05,
+        "build": 129.47991918900001,
+        "hits": 223.83333333333334,
+        "miss": 1796.1666666666667,
+        "cleanups": 202.66666666666666,
+        "paired_improvements": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ratio_improvement": 0.0
+      },
+      "finish": {
+        "seconds": 165.5866581136667,
+        "plan": 7.908849999675265e-05,
+        "build": 123.67513767033329,
+        "hits": 440.0,
+        "miss": 1580.0,
+        "cleanups": 137.33333333333334,
+        "paired_improvements": [
+          8.275,
+          3.61,
+          3.494,
+          2.155,
+          3.661,
+          1.544
+        ],
+        "ratio_improvement": 3.9552335944228356
+      },
+      "planned": {
+        "seconds": 153.447474229,
+        "plan": 0.11166447566666567,
+        "build": 111.46055163566666,
+        "hits": 934.0,
+        "miss": 1086.0,
+        "cleanups": 0.0,
+        "paired_improvements": [
+          15.797,
+          11.902,
+          10.474,
+          6.667,
+          10.63,
+          9.584
+        ],
+        "ratio_improvement": 10.996290487767624
+      }
+    },
+    "trace": {
+      "stock": {
+        "seconds": 114.36990524400017,
+        "plan": 5.268900008559285e-05,
+        "build": 86.11002936,
+        "hits": 227.0,
+        "miss": 1793.0,
+        "cleanups": 205.0,
+        "paired_improvements": [
+          0.0
+        ],
+        "ratio_improvement": 0.0
+      },
+      "planned": {
+        "seconds": 102.08211043699998,
+        "plan": 0.05839547200002926,
+        "build": 74.48622253399981,
+        "hits": 934.0,
+        "miss": 1086.0,
+        "cleanups": 0.0,
+        "paired_improvements": [
+          10.744
+        ],
+        "ratio_improvement": 10.743905733580029
+      }
+    },
+    "trace_check": {
+      "rescued": 707,
+      "same_result_and_earlier_config": 707
+    }
+  },
+  "whole_workflows": {
+    "47273015799": {
+      "title": "whole curl planned 2",
+      "seconds": 500.0,
+      "runner": 354.0,
+      "batch": 82.10758960200002,
+      "miss": 1086,
+      "hits": 934
+    },
+    "47272497669": {
+      "title": "whole curl planned 1",
+      "seconds": 223.0,
+      "runner": 219.0,
+      "batch": 182.90715173200002,
+      "miss": 1086,
+      "hits": 934
+    },
+    "47271947774": {
+      "title": "whole curl stock 1",
+      "seconds": 237.0,
+      "runner": 233.0,
+      "batch": 197.813921762,
+      "miss": 1794,
+      "hits": 226
+    },
+    "47274087143": {
+      "title": "whole curl stock 2",
+      "seconds": 213.0,
+      "runner": 210.0,
+      "batch": 174.268035729,
+      "miss": 1797,
+      "hits": 223
+    }
+  },
+  "parallel_original_layout": {
+    "47274796632": {
+      "elapsed": 271.0,
+      "runner_sum": 428.0,
+      "batch_sum": 179.39934813600001,
+      "batch_max": 52.363751903,
+      "miss": 1968,
+      "binary_hashes_match_paired": true
+    },
+    "47275417535": {
+      "elapsed": 294.0,
+      "runner_sum": 646.0,
+      "batch_sum": 177.86673887300026,
+      "batch_max": 52.11021918600022,
+      "miss": 1968,
+      "binary_hashes_match_paired": true
+    }
+  },
+  "mp": {
+    "main": {
+      "blocks": 4,
+      "averages": {
+        "planned": {
+          "seed": {
+            "seconds": 294.275,
+            "hits": 0.0,
+            "miss": 400.0,
+            "cleanup": 11.25,
+            "archive_bytes": 48110960.75
+          },
+          "next": {
+            "seconds": 289.804,
+            "hits": 45.0,
+            "miss": 358.0,
+            "cleanup": 198.5,
+            "archive_bytes": 48633352.5
+          }
+        },
+        "stock": {
+          "seed": {
+            "seconds": 293.584,
+            "hits": 0.0,
+            "miss": 400.0,
+            "cleanup": 63.25,
+            "archive_bytes": 48443332.25
+          },
+          "next": {
+            "seconds": 296.475,
+            "hits": 30.75,
+            "miss": 372.25,
+            "cleanup": 280.75,
+            "archive_bytes": 48294024.5
+          }
+        }
+      },
+      "different_files": [
+        {
+          "seed": 22,
+          "next": 22
+        },
+        {
+          "seed": 22,
+          "next": 22
+        },
+        {
+          "seed": 22,
+          "next": 22
+        },
+        {
+          "seed": 22,
+          "next": 22
+        }
+      ]
+    },
+    "core": {
+      "blocks": 2,
+      "averages": {
+        "planned": {
+          "seed": {
+            "seconds": 316.124,
+            "hits": 0.0,
+            "miss": 400.0,
+            "cleanup": 8.5,
+            "archive_bytes": 48818098.0
+          },
+          "next": {
+            "seconds": 315.387,
+            "hits": 41.0,
+            "miss": 362.0,
+            "cleanup": 180.0,
+            "archive_bytes": 48767558.5
+          }
+        },
+        "shuffle": {
+          "seed": {
+            "seconds": 315.824,
+            "hits": 0.0,
+            "miss": 400.0,
+            "cleanup": 7.0,
+            "archive_bytes": 48913735.0
+          },
+          "next": {
+            "seconds": 323.817,
+            "hits": 34.5,
+            "miss": 368.5,
+            "cleanup": 187.0,
+            "archive_bytes": 48664282.0
+          }
+        }
+      },
+      "different_files": [
+        {
+          "seed": 22,
+          "next": 22
+        },
+        {
+          "seed": 22,
+          "next": 22
+        }
+      ]
+    },
+    "earlier": {
+      "blocks": 2,
+      "averages": {
+        "planned": {
+          "seed": {
+            "seconds": 245.58,
+            "hits": 0.0,
+            "miss": 400.0,
+            "cleanup": 11.0,
+            "archive_bytes": 48482195.0
+          },
+          "next": {
+            "seconds": 244.959,
+            "hits": 9.5,
+            "miss": 390.5,
+            "cleanup": 176.0,
+            "archive_bytes": 48615853.0
+          }
+        },
+        "shuffle": {
+          "seed": {
+            "seconds": 248.147,
+            "hits": 0.0,
+            "miss": 400.0,
+            "cleanup": 7.5,
+            "archive_bytes": 48786259.5
+          },
+          "next": {
+            "seconds": 256.767,
+            "hits": 13.5,
+            "miss": 386.5,
+            "cleanup": 143.0,
+            "archive_bytes": 48625725.5
+          }
+        },
+        "stock": {
+          "seed": {
+            "seconds": 238.469,
+            "hits": 0.0,
+            "miss": 400.0,
+            "cleanup": 57.5,
+            "archive_bytes": 48510749.0
+          },
+          "next": {
+            "seconds": 244.04,
+            "hits": 14.5,
+            "miss": 385.5,
+            "cleanup": 315.0,
+            "archive_bytes": 49220195.5
+          }
+        }
+      },
+      "different_files": [
+        {
+          "seed": 27,
+          "next": 27
+        },
+        {
+          "seed": 27,
+          "next": 27
+        }
+      ]
+    }
+  },
+  "zephyr_cold": {
+    "47271139948-zephyr-method-first": {
+      "finish": {
+        "seconds": 164.41647922099997,
+        "miss": 957,
+        "hits": 33,
+        "cleanups": 0
+      },
+      "stock": {
+        "seconds": 157.26580502800005,
+        "miss": 939,
+        "hits": 51,
+        "cleanups": 0
+      }
+    },
+    "47271139948-zephyr-stock-first": {
+      "stock": {
+        "seconds": 97.65976523000006,
+        "miss": 940,
+        "hits": 50,
+        "cleanups": 0
+      },
+      "finish": {
+        "seconds": 93.95002281799998,
+        "miss": 958,
+        "hits": 32,
+        "cleanups": 0
+      }
+    }
+  },
+  "zephyr_six_days": {
+    "stock-a": {
+      "days": 4,
+      "cache_window": 357.446,
+      "build": 339.727,
+      "restore_s": 7.649,
+      "save_s": 8.335,
+      "sent": 135286790,
+      "received": 110245959,
+      "miss": 1544,
+      "hits": 2416,
+      "cleanups": 0,
+      "policy_s": 0.0
+    },
+    "stock-b": {
+      "days": 4,
+      "cache_window": 299.14,
+      "build": 285.739,
+      "restore_s": 5.22,
+      "save_s": 6.851,
+      "sent": 135032034,
+      "received": 110084873,
+      "miss": 1543,
+      "hits": 2417,
+      "cleanups": 0,
+      "policy_s": 0.0
+    },
+    "retain-a": {
+      "days": 4,
+      "cache_window": 327.217,
+      "build": 311.804,
+      "restore_s": 7.078,
+      "save_s": 6.989,
+      "sent": 50547969,
+      "received": 55691925,
+      "miss": 1537,
+      "hits": 2423,
+      "cleanups": 0,
+      "policy_s": 0.218
+    },
+    "retain-b": {
+      "days": 4,
+      "cache_window": 318.226,
+      "build": 303.267,
+      "restore_s": 7.028,
+      "save_s": 6.762,
+      "sent": 50526777,
+      "received": 55666675,
+      "miss": 1547,
+      "hits": 2413,
+      "cleanups": 0,
+      "policy_s": 0.447
+    }
+  },
+  "ubuntu_flags_with_lto": {
+    "50M": {
+      "pairs": 4,
+      "byte_identical_pairs": 0,
+      "stock": {
+        "seconds": 225.74,
+        "miss": 1217.25
+      },
+      "planned": {
+        "seconds": 223.894,
+        "miss": 1099.0
+      }
+    },
+    "512M": {
+      "pairs": 2,
+      "byte_identical_pairs": 0,
+      "stock": {
+        "seconds": 207.385,
+        "miss": 1099.0
+      },
+      "planned": {
+        "seconds": 205.828,
+        "miss": 1099.0
+      }
+    }
+  },
+  "ubuntu_flags_without_lto": {
+    "50M": {
+      "pairs": 4,
+      "byte_identical_pairs": 0,
+      "stock": {
+        "seconds": 135.299,
+        "miss": 1099.0
+      },
+      "planned": {
+        "seconds": 135.48,
+        "miss": 1099.0
+      }
+    },
+    "512M": {
+      "pairs": 2,
+      "byte_identical_pairs": 0,
+      "stock": {
+        "seconds": 140.331,
+        "miss": 1099.0
+      },
+      "planned": {
+        "seconds": 137.361,
+        "miss": 1099.0
+      }
+    }
+  },
+  "curl_equal_byte_control": {
+    "count_physical_bytes_overlap": {
+      "1/base": [
+        311,
+        1568768,
+        222
+      ],
+      "1/no-proxy": [
+        310,
+        1564672,
+        224
+      ],
+      "1/libssh": [
+        300,
+        1523712,
+        212
+      ],
+      "1/cares": [
+        0,
+        0,
+        0
+      ],
+      "2/base": [
+        311,
+        1568768,
+        231
+      ],
+      "2/no-proxy": [
+        310,
+        1564672,
+        221
+      ],
+      "2/libssh": [
+        300,
+        1523712,
+        206
+      ],
+      "2/cares": [
+        0,
+        0,
+        0
+      ]
+    },
+    "pairs": {
+      "47275086248-curl-matched-1-matched-planned": {
+        "matched": {
+          "seconds": 193.918679881,
+          "hits": 792,
+          "miss": 1228,
+          "plan_s": 0.21480389599999228
+        },
+        "planned": {
+          "seconds": 182.91585943299998,
+          "hits": 934,
+          "miss": 1086,
+          "plan_s": 0.11407633499999292
+        }
+      },
+      "47275086248-curl-matched-1-planned-matched": {
+        "planned": {
+          "seconds": 141.75616476500002,
+          "hits": 934,
+          "miss": 1086,
+          "plan_s": 0.12494679600001746
+        },
+        "matched": {
+          "seconds": 147.12099712500003,
+          "hits": 794,
+          "miss": 1226,
+          "plan_s": 0.09220278999998754
+        }
+      },
+      "47275086248-curl-matched-2-matched-planned": {
+        "matched": {
+          "seconds": 184.63244638499998,
+          "hits": 799,
+          "miss": 1221,
+          "plan_s": 0.1975757820000581
+        },
+        "planned": {
+          "seconds": 177.65289004300007,
+          "hits": 934,
+          "miss": 1086,
+          "plan_s": 0.1113363389999904
+        }
+      },
+      "47275086248-curl-matched-2-planned-matched": {
+        "planned": {
+          "seconds": 88.850927879,
+          "hits": 934,
+          "miss": 1086,
+          "plan_s": 0.10438490399999978
+        },
+        "matched": {
+          "seconds": 90.99495192700002,
+          "hits": 809,
+          "miss": 1211,
+          "plan_s": 0.053704610000011144
+        }
+      }
+    },
+    "averages": {
+      "matched": {
+        "seconds": 154.1667688295,
+        "hits": 798.5,
+        "miss": 1221.5,
+        "plan_s": 0.13957176950001227
+      },
+      "planned": {
+        "seconds": 147.79396053000002,
+        "hits": 934,
+        "miss": 1086,
+        "plan_s": 0.11368609350000014
+      }
+    }
+  },
+  "ubuntu_flags_preserved_paths": {
+    "50M": {
+      "pairs": 3,
+      "byte_identical_pairs": 3,
+      "stock": {
+        "seconds": 167.881,
+        "miss": 1318.333
+      },
+      "planned": {
+        "seconds": 168.067,
+        "miss": 1099.0
+      }
+    },
+    "512M": {
+      "pairs": 2,
+      "byte_identical_pairs": 2,
+      "stock": {
+        "seconds": 170.57,
+        "miss": 1099.0
+      },
+      "planned": {
+        "seconds": 171.527,
+        "miss": 1099.0
+      }
+    }
+  },
+  "elf_comparison": {
+    "mp": {},
+    "curl": {
+      "47274127803-curl-original/curl.elf/repeat": {
+        "different_sections": [],
+        "different_loaded_except_build_id": []
+      },
+      "47274127803-curl-original/curl.elf/planned": {
+        "different_sections": [],
+        "different_loaded_except_build_id": []
+      },
+      "47274127803-curl-original/libcurl.so.4.8.0.elf/repeat": {
+        "different_sections": [],
+        "different_loaded_except_build_id": []
+      },
+      "47274127803-curl-original/libcurl.so.4.8.0.elf/planned": {
+        "different_sections": [
+          ".debug_abbrev",
+          ".debug_info",
+          ".debug_line",
+          ".debug_line_str",
+          ".note.gnu.build-id",
+          ".strtab",
+          ".symtab"
+        ],
+        "different_loaded_except_build_id": []
+      },
+      "47274127803-curl-no-base/curl.elf/repeat": {
+        "different_sections": [],
+        "different_loaded_except_build_id": []
+      },
+      "47274127803-curl-no-base/curl.elf/planned": {
+        "different_sections": [],
+        "different_loaded_except_build_id": []
+      },
+      "47274127803-curl-no-base/libcurl.so.4.8.0.elf/repeat": {
+        "different_sections": [],
+        "different_loaded_except_build_id": []
+      },
+      "47274127803-curl-no-base/libcurl.so.4.8.0.elf/planned": {
+        "different_sections": [],
+        "different_loaded_except_build_id": []
+      }
+    }
+  },
+  "source_revisions": {
+    "curl_train": "4bc0d058573ff9eab36a225dbddbf6a92326c8e5",
+    "curl_test": "efd5d49b521ab840e061b2315fe7c17bac4dbfd2",
+    "mp_train": "e452b02bbc351c2bf9e965ab666ff55f44f60522",
+    "mp_transitions": [
+      "8cba6ba89c96982b0c13ba101ace54d348d932b0",
+      "1ce469ac799f7ec5ebcdb19ecc58c2ecf4399fd6",
+      "f2d8a918527b80bee9874ef6c9c173a5a88e84ac"
+    ],
+    "zephyr_example": "f0538369d6c4c68760dc57fd73437f8e1e0ea70d"
+  },
+  "workflow_runs": {
+    "47270056292": {
+      "url": "https://github.com/Thespica/mp-units-ci-cache-study-20261203/actions/runs/47270056292",
+      "harness_commit": "c4e6a003dd91dccef7ed7150294b3e4833b92def",
+      "title": "Zephyr shared compiler cache",
+      "conclusion": "failure"
+    },
+    "47270381976": {
+      "url": "https://github.com/Thespica/mp-units-ci-cache-study-20261203/actions/runs/47270381976",
+      "harness_commit": "fe90131d668df1a33141694802e3abac7d74f7c5",
+      "title": "Curl held-out shared cache",
+      "conclusion": "success"
+    },
+    "47270522296": {
+      "url": "https://github.com/Thespica/mp-units-ci-cache-study-20261203/actions/runs/47270522296",
+      "harness_commit": "6c9861ca78e23770d5a9525b4329bb8f7a432508",
+      "title": "Zephyr shared compiler cache",
+      "conclusion": "failure"
+    },
+    "47271139948": {
+      "url": "https://github.com/Thespica/mp-units-ci-cache-study-20261203/actions/runs/47271139948",
+      "harness_commit": "02ed2a0910e4c9767bd98bc8cfb7d7d6f3769d38",
+      "title": "Zephyr shared compiler cache",
+      "conclusion": "success"
+    },
+    "47271319996": {
+      "url": "https://github.com/Thespica/mp-units-ci-cache-study-20261203/actions/runs/47271319996",
+      "harness_commit": "0791f74a9bcccdba76caf25bf345cc97cbcf5ce6",
+      "title": "mp-units independent 50M cache across commits",
+      "conclusion": "success"
+    },
+    "47271456797": {
+      "url": "https://github.com/Thespica/mp-units-ci-cache-study-20261203/actions/runs/47271456797",
+      "harness_commit": "c19d2b918c881438ee486ccefc61eb2cc0e1020a",
+      "title": "Zephyr archive retention across six upstream CI days",
+      "conclusion": "success"
+    },
+    "47271792270": {
+      "url": "https://github.com/Thespica/mp-units-ci-cache-study-20261203/actions/runs/47271792270",
+      "harness_commit": "a7b1f525cb9b5bec2017a5fbaf40b2b95fc5ae86",
+      "title": "mp-units value ranking ablation",
+      "conclusion": "failure"
+    },
+    "47271947774": {
+      "url": "https://github.com/Thespica/mp-units-ci-cache-study-20261203/actions/runs/47271947774",
+      "harness_commit": "40a04f37de517e3e99c08fb855a2311985aad003",
+      "title": "whole curl stock 1",
+      "conclusion": "success"
+    },
+    "47272479313": {
+      "url": "https://github.com/Thespica/mp-units-ci-cache-study-20261203/actions/runs/47272479313",
+      "harness_commit": "758576faf1d6e7ac28de3339a38e5812d740c3ff",
+      "title": "mp-units value ranking ablation",
+      "conclusion": "success"
+    },
+    "47272497669": {
+      "url": "https://github.com/Thespica/mp-units-ci-cache-study-20261203/actions/runs/47272497669",
+      "harness_commit": "758576faf1d6e7ac28de3339a38e5812d740c3ff",
+      "title": "whole curl planned 1",
+      "conclusion": "success"
+    },
+    "47272922257": {
+      "url": "https://github.com/Thespica/mp-units-ci-cache-study-20261203/actions/runs/47272922257",
+      "harness_commit": "539ae209ff0ab5fd468ad26736159017b91fbe75",
+      "title": "Curl Ubuntu packaging flags at 50 MB",
+      "conclusion": "failure"
+    },
+    "47273015799": {
+      "url": "https://github.com/Thespica/mp-units-ci-cache-study-20261203/actions/runs/47273015799",
+      "harness_commit": "539ae209ff0ab5fd468ad26736159017b91fbe75",
+      "title": "whole curl planned 2",
+      "conclusion": "success"
+    },
+    "47274087143": {
+      "url": "https://github.com/Thespica/mp-units-ci-cache-study-20261203/actions/runs/47274087143",
+      "harness_commit": "24e7ee14cb4dab44d6a41a2632c03424f3429211",
+      "title": "whole curl stock 2",
+      "conclusion": "success"
+    },
+    "47274127803": {
+      "url": "https://github.com/Thespica/mp-units-ci-cache-study-20261203/actions/runs/47274127803",
+      "harness_commit": "30df23d7bb885e37569d63ec647c9d2cb6ad1fb1",
+      "title": "Audit distribution curl executable differences",
+      "conclusion": "success"
+    },
+    "47274626327": {
+      "url": "https://github.com/Thespica/mp-units-ci-cache-study-20261203/actions/runs/47274626327",
+      "harness_commit": "a137c942402daeed072ef8448238c7e889081960",
+      "title": "curl packaging without LTO, identical output required",
+      "conclusion": "failure"
+    },
+    "47274796632": {
+      "url": "https://github.com/Thespica/mp-units-ci-cache-study-20261203/actions/runs/47274796632",
+      "harness_commit": "c46fa254c550648c48bbfc35ac0ce39d40d34c8b",
+      "title": "independent curl matrix 1",
+      "conclusion": "success"
+    },
+    "47275086248": {
+      "url": "https://github.com/Thespica/mp-units-ci-cache-study-20261203/actions/runs/47275086248",
+      "harness_commit": "091963dbb68110f7324b60194ee2378acff8a6df",
+      "title": "Future use vs equal counts and bytes of eligible cache objects",
+      "conclusion": "success"
+    },
+    "47275417535": {
+      "url": "https://github.com/Thespica/mp-units-ci-cache-study-20261203/actions/runs/47275417535",
+      "harness_commit": "bd1ad9df16fb92f68e3f05a8c9732d31c907e59b",
+      "title": "independent curl matrix 2",
+      "conclusion": "success"
+    }
+  },
+  "training_mask_checks": {
+    "constrained_history_symmetric_difference": {
+      "base": 0,
+      "no-proxy": 0,
+      "libssh": 0,
+      "cares": 0
+    },
+    "runtime": "426550bd55ff1905fb1bdf91a67ad0f5d1fe2b6ecdfef965cb60568b7014205b",
+    "curl_runtime_differences": {
+      "base": 0,
+      "no-proxy": 0,
+      "libssh": 0,
+      "cares": 0
+    },
+    "mp_runtime_differences": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

@@ -10,3 +10,5 @@ The rolling experiment keeps those key boundaries. A new job can restore a compl
 The initial cold stock run produces the frozen input archives and performs additional dependency uploads. Use separate rolling stock and finish runs for the elapsed-time comparison. Elapsed time runs from workflow creation to final job completion. Summed runner time and the summed Conan create step measure different quantities. Upstream build steps carry the MIT notice at the top of the workflow. No package publication step is run.
 
 [Measured results and compiler key audit](RESULTS.md)
+
+[December 4 hosted CI attribution study and results](STUDY-2026-12-04.md)
