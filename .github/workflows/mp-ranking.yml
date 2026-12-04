@@ -1,0 +1,54 @@
+name: mp-units value ranking ablation
+'on': workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  compare:
+    name: ${{ matrix.span }}-${{ matrix.sequence }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 43
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+        - span: earlier
+          sequence: stock-planned-shuffle
+        - span: earlier
+          sequence: shuffle-planned-stock
+        - span: core
+          sequence: planned-shuffle
+        - span: core
+          sequence: shuffle-planned
+    steps:
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        persist-credentials: false
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        repository: mpusz/mp-units
+        ref: f2d8a918527b80bee9874ef6c9c173a5a88e84ac
+        fetch-depth: 4
+        path: src
+        persist-credentials: false
+    - name: Set up GCC 13, Ninja and Conan
+      run: 'sudo apt-get -qq update
+
+        sudo apt-get install -y ccache g++-13 ninja-build zstd
+
+        python3 -m venv "$RUNNER_TEMP/study-venv"
+
+        "$RUNNER_TEMP/study-venv/bin/pip" install ''conan==2.35.0''
+
+        echo "$RUNNER_TEMP/study-venv/bin" >> "$GITHUB_PATH"
+
+        CC=gcc-13 CXX=g++-13 "$RUNNER_TEMP/study-venv/bin/conan" profile detect --force
+
+        '
+    - name: Build both commits and test every variant
+      run: python3 study/mp_batch.py 20 ${{ matrix.sequence }} ${{ matrix.span }}
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      if: always()
+      with:
+        name: mp-${{ matrix.span }}-${{ matrix.sequence }}
+        path: mp-results
+        retention-days: 7

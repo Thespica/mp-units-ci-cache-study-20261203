@@ -3,7 +3,9 @@ from pathlib import Path
 import hashlib,json,os,re,shutil,subprocess,sys,time
 root=Path.cwd();src=root/"src";study=root/"study";out=root/"mp-results";out.mkdir(exist_ok=True)
 base="1ce469ac799f7ec5ebcdb19ecc58c2ecf4399fd6";head="f2d8a918527b80bee9874ef6c9c173a5a88e84ac"
-std,seq=sys.argv[1:]; configs=json.loads((root/"matrix-46895172595.json").read_text())
+std,seq=sys.argv[1:3]
+if sys.argv[3:]==['earlier']:
+    base,head='8cba6ba89c96982b0c13ba101ace54d348d932b0',base; configs=json.loads((root/"matrix-46895172595.json").read_text())
 r=next(v for v in configs if v["toolchain"]["compiler"]["type"]=="GCC" and v["toolchain"]["compiler"]["version"]==13 and str(v["std"])==std)
 import shlex
 settings=shlex.split(r["conan-settings"])+["-c","tools.cmake.cmaketoolchain:generator=Ninja Multi-Config","-c","user.mp-units.build:all=True","-c","tools.build:jobs=4"]+shlex.split(r["conan-args"])
@@ -40,10 +42,11 @@ for phase,rev in [("seed",base),("next",head)]:
         if phase=="next":subprocess.run(["tar","--zstd","-xf",str(root/(arm+"-seed.tar.zst")),"-C",str(work)],check=True)
         restore=time.monotonic()-t
         t1=time.monotonic()
-        if arm=="planned":
-            hist=json.loads((study/"mp-history.json").read_text()); keep=root/"eligible";keep.mkdir(exist_ok=True)
+        if arm in ("planned","shuffle"):
+            hist=json.loads((study/"mp-history.json").read_text()); keep=root/("eligible-"+arm);keep.mkdir(exist_ok=True)
             used=0
-            for obj,ms,n in sorted(hist,key=lambda x:(-x[1]/x[2],x[0])):
+            rank=(lambda x:hashlib.sha256(x[0].encode()).digest()) if arm=="shuffle" else (lambda x:(-x[1]/x[2],x[0]))
+            for obj,ms,n in sorted(hist,key=rank):
                 if used+n<=50_000_000:
                     entry=keep/obj;entry.parent.mkdir(parents=True,exist_ok=True);entry.touch();used+=n
             shim=root/"shim";shim.mkdir(exist_ok=True)
@@ -59,8 +62,8 @@ for phase,rev in [("seed",base),("next",head)]:
         assert stats["cache_miss"]+stats["direct_cache_hit"]+stats["preprocessed_cache_hit"]>0
         log=(out/(arm+phase+"-build.log")).read_text(errors="replace")
         passed=re.findall(r"100% tests passed out of (\d+)",log);assert passed
-        if arm=="planned":
-            assert str(shim/"ccache") in (src/"build"/"CMakeCache.txt").read_text() or any(str(shim/"ccache") in f.read_text(errors="replace") for f in (src/"build").rglob("*.ninja"))
+        if arm in ("planned","shuffle"):
+            assert any(str(shim/"ccache") in f.read_text(errors="replace") for pat in ("CMakeCache.txt","*.ninja") for f in (src/"build").rglob(pat)), "compiler shim was not selected"
         archive=root/(arm+"-"+phase+".tar.zst");t3=time.monotonic()
         subprocess.run(["tar","--zstd","-cf",str(archive),"-C",str(work),"."],check=True)
         pack_s=time.monotonic()-t3;elapsed=time.monotonic()-t
