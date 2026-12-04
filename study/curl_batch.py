@@ -25,14 +25,30 @@ for arm in seq.split("-"):
         assert arm=="stock" and single in opts
         order=[single]
 
-    if arm=="planned":
+    if arm in ("planned","matched"):
         # The intervention stays identical in the roomy negative control.
         order,admission=choose(order,7163*1024,True)
+        if arm=="matched":
+            from collections import Counter, defaultdict
+            hist=json.loads((study/"curl-history.json").read_text())
+            seed=os.environ["STUDY_SHUFFLE_SEED"]
+            for config,eligible in list(admission.items()):
+                eligible=set(eligible); groups=defaultdict(list); counts=Counter()
+                for obj,key in hist["requests"][config]:
+                    size=hist["objects"][key][0]
+                    groups[size].append(obj)
+                    counts[size]+=int(obj in eligible)
+                matched=[]
+                for size,n in counts.items():
+                    bucket=sorted(groups[size],key=lambda obj:hashlib.sha256((seed+"/"+config+"/"+obj).encode()).digest())
+                    matched.extend(bucket[:n])
+                assert len(matched)==len(eligible)
+                admission[config]=matched
         launch=root/"admission-cc"
         subprocess.run(["gcc","-O2",str(study/"launch.c"),"-o",str(launch)],check=True)
         driver=str(launch)+" gcc"
         for name,objects in admission.items():
-            d=root/"allow"/name; d.mkdir(parents=True,exist_ok=True)
+            d=root/"allow"/arm/name; d.mkdir(parents=True,exist_ok=True)
             for obj in objects:(d/obj).touch()
     planning=time.monotonic()-start
     for i,name in enumerate(order):
@@ -42,7 +58,7 @@ for arm in seq.split("-"):
         e=env.copy();log=out/(arm+"-"+name+".log")
         run([str(src/"configure"),"--with-openssl","--disable-unity","--disable-static","--disable-dependency-tracking","--enable-option-checking=fatal",*opts[name]],e,build,log)
         if arm=="finish" and i+1==len(order):e["CCACHE_READONLY"]="true"
-        if arm=="planned":e["STUDY_ALLOW"]=str(root/"allow"/name)
+        if arm in ("planned","matched"):e["STUDY_ALLOW"]=str(root/"allow"/arm/name)
         subprocess.run(["ccache","-z"],env=e,check=True,stdout=subprocess.DEVNULL)
         if trace=="yes":e["CCACHE_LOGFILE"]=str(out/(arm+"-"+name+".ccache"))
         t=time.monotonic()
