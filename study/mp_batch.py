@@ -29,6 +29,25 @@ def snapshot():
             h.seek(0); files[str(f.relative_to(build))]=hashlib.sha256(h.read()).hexdigest()
     assert files
     return files
+def section_audit(arm,phase,hashes):
+    import struct
+    records={}
+    for name in hashes:
+        data=(src/"build"/name).read_bytes()
+        assert data[:6]==b"\x7fELF\x02\x01"
+        off=struct.unpack_from("<Q",data,40)[0]
+        stride,count,strings=struct.unpack_from("<HHH",data,58)
+        headers=[struct.unpack_from("<IIQQQQIIQQ",data,off+j*stride) for j in range(count)]
+        names=data[headers[strings][4]:headers[strings][4]+headers[strings][5]]
+        h={}
+        for n,typ,flags,address,offset,size,link,info,align,entsize in headers[1:]:
+            section=names[n:names.index(0,n)].decode()
+            payload=b"" if typ==8 else data[offset:offset+size]
+            h[section]=[flags,size,hashlib.sha256(payload).hexdigest()]
+        records[name]=h
+        if name.endswith("hello_units-headers"):
+            shutil.copyfile(src/"build"/name,out/(arm+"-"+phase+"-hello.elf"))
+    (out/(arm+"-"+phase+"-sections.json")).write_text(json.dumps(records))
 checkout(base)
 warm=dict(env0,CCACHE_DISABLE="1")
 logged(["conan","install",".","-b","missing",*settings],warm,"prepare-dependencies")
@@ -69,6 +88,7 @@ for phase,rev in [("seed",base),("next",head)]:
         subprocess.run(["tar","--zstd","-cf",str(archive),"-C",str(work),"."],check=True)
         pack_s=time.monotonic()-t3;elapsed=time.monotonic()-t
         hashes=snapshot()
+        if os.getenv("STUDY_SECTIONS"):section_audit(arm,phase,hashes)
         row=dict(arm=arm,phase=phase,revision=rev,std=std,seconds=elapsed,planning_s=planning,restore_s=restore,pack_s=pack_s,build_s=build_s,stats=stats,tests=passed,hashes=hashes,archive_bytes=archive.stat().st_size)
         rows.append(row);(out/"rows.json").write_text(json.dumps(rows,indent=2))
         print("MP",arm,phase,round(elapsed,2),stats["cache_miss"],stats["direct_cache_hit"],flush=True)
