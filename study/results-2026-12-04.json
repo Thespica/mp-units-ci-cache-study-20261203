@@ -613,14 +613,14 @@
   },
   "ubuntu_flags_preserved_paths": {
     "50M": {
-      "pairs": 3,
-      "byte_identical_pairs": 3,
+      "pairs": 4,
+      "byte_identical_pairs": 4,
       "stock": {
-        "seconds": 167.881,
-        "miss": 1318.333
+        "seconds": 190.303,
+        "miss": 1320.25
       },
       "planned": {
-        "seconds": 168.067,
+        "seconds": 189.184,
         "miss": 1099.0
       }
     },
@@ -638,7 +638,645 @@
     }
   },
   "elf_comparison": {
-    "mp": {},
+    "mp": {
+      "47273627461-sections-20/seed": {
+        "executables": 36,
+        "section_differences": {
+          ".data.rel.ro": 22,
+          ".debug_info": 22,
+          ".debug_line": 22,
+          ".debug_line_str": 22,
+          ".eh_frame": 22,
+          ".eh_frame_hdr": 22,
+          ".note.gnu.build-id": 22,
+          ".rela.dyn": 22,
+          ".rodata": 22,
+          ".symtab": 22,
+          ".text": 22,
+          ".gcc_except_table": 5,
+          ".data": 3,
+          ".dynamic": 1,
+          ".dynsym": 1,
+          ".got": 1,
+          ".init": 1,
+          ".plt": 1,
+          ".plt.got": 1,
+          ".plt.sec": 1,
+          ".rela.plt": 1
+        },
+        "loadable_differences_except_build_id": {
+          ".data.rel.ro": 22,
+          ".eh_frame": 22,
+          ".eh_frame_hdr": 22,
+          ".rela.dyn": 22,
+          ".rodata": 22,
+          ".text": 22,
+          ".gcc_except_table": 5,
+          ".data": 3,
+          ".dynamic": 1,
+          ".dynsym": 1,
+          ".got": 1,
+          ".init": 1,
+          ".plt": 1,
+          ".plt.got": 1,
+          ".plt.sec": 1,
+          ".rela.plt": 1
+        },
+        "affected": {
+          "example/Debug/final_glide_uncertainty-headers": [
+            ".data.rel.ro",
+            ".eh_frame",
+            ".eh_frame_hdr",
+            ".rela.dyn",
+            ".rodata",
+            ".text"
+          ],
+          "example/Debug/foot_pound_second-headers": [
+            ".data.rel.ro",
+            ".eh_frame",
+            ".eh_frame_hdr",
+            ".rela.dyn",
+            ".rodata",
+            ".text"
+          ],
+          "example/Debug/glide_computer-headers": [
+            ".data.rel.ro",
+            ".eh_frame",
+            ".eh_frame_hdr",
+            ".gcc_except_table",
+            ".rela.dyn",
+            ".rodata",
+            ".text"
+          ],
+          "example/Debug/hello_units-headers": [
+            ".data.rel.ro",
+            ".eh_frame",
+            ".eh_frame_hdr",
+            ".rela.dyn",
+            ".rodata",
+            ".text"
+          ],
+          "example/Debug/hw_voltage-headers": [
+            ".data.rel.ro",
+            ".eh_frame",
+            ".eh_frame_hdr",
+            ".rela.dyn",
+            ".rodata",
+            ".text"
+          ],
+          "example/Debug/linear_algebra-eigen-headers": [
+            ".data.rel.ro",
+            ".eh_frame",
+            ".eh_frame_hdr",
+            ".gcc_except_table",
+            ".rela.dyn",
+            ".rodata",
+            ".text"
+          ],
+          "example/Debug/si_constants-headers": [
+            ".data.rel.ro",
+            ".eh_frame",
+            ".eh_frame_hdr",
+            ".rela.dyn",
+            ".rodata",
+            ".text"
+          ],
+          "example/Debug/spectroscopy_units-headers": [
+            ".data.rel.ro",
+            ".eh_frame",
+            ".eh_frame_hdr",
+            ".rela.dyn",
+            ".rodata",
+            ".text"
+          ],
+          "example/Debug/storage_tank-headers": [
+            ".data.rel.ro",
+            ".eh_frame",
+            ".eh_frame_hdr",
+            ".rela.dyn",
+            ".rodata",
+            ".text"
+          ],
+          "example/Debug/unmanned_aerial_vehicle-headers": [
+            ".data.rel.ro",
+            ".eh_frame",
+            ".eh_frame_hdr",
+            ".rela.dyn",
+            ".rodata",
+            ".text"
+          ],
+          "example/Debug/weighing_the_earth-headers": [
+            ".data.rel.ro",
+            ".eh_frame",
+            ".eh_frame_hdr",
+            ".rela.dyn",
+            ".rodata",
+            ".text"
+          ],
+          "example/kalman_filter/Debug/kalman_filter-example_1-headers": [
+            ".data.rel.ro",
+            ".eh_frame",
+            ".eh_frame_hdr",
+            ".rela.dyn",
+            ".rodata",
+            ".text"
+          ],
+          "example/kalman_filter/Debug/kalman_filter-example_2-headers": [
+            ".data.rel.ro",
+            ".eh_frame",
+            ".eh_frame_hdr",
+            ".rela.dyn",
+            ".rodata",
+            ".text"
+          ],
+          "example/kalman_filter/Debug/kalman_filter-example_3-headers": [
+            ".data.rel.ro",
+            ".eh_frame",
+            ".eh_frame_hdr",
+            ".rela.dyn",
+            ".rodata",
+            ".text"
+          ],
+          "example/kalman_filter/Debug/kalman_filter-example_4-headers": [
+            ".data.rel.ro",
+            ".eh_frame",
+            ".eh_frame_hdr",
+            ".rela.dyn",
+            ".rodata",
+            ".text"
+          ],
+          "example/kalman_filter/Debug/kalman_filter-example_5-headers": [
+            ".data.rel.ro",
+            ".eh_frame",
+            ".eh_frame_hdr",
+            ".rela.dyn",
+            ".rodata",
+            ".text"
+          ],
+          "example/kalman_filter/Debug/kalman_filter-example_6-headers": [
+            ".data.rel.ro",
+            ".eh_frame",
+            ".eh_frame_hdr",
+            ".rela.dyn",
+            ".rodata",
+            ".text"
+          ],
+          "example/kalman_filter/Debug/kalman_filter-example_7-headers": [
+            ".data.rel.ro",
+            ".eh_frame",
+            ".eh_frame_hdr",
+            ".rela.dyn",
+            ".rodata",
+            ".text"
+          ],
+          "example/kalman_filter/Debug/kalman_filter-example_8-headers": [
+            ".data.rel.ro",
+            ".eh_frame",
+            ".eh_frame_hdr",
+            ".rela.dyn",
+            ".rodata",
+            ".text"
+          ],
+          "test/runtime/Debug/linear_algebra_test-eigen": [
+            ".data",
+            ".data.rel.ro",
+            ".eh_frame",
+            ".eh_frame_hdr",
+            ".gcc_except_table",
+            ".rela.dyn",
+            ".rodata",
+            ".text"
+          ],
+          "test/runtime/Debug/polar_spherical_integration_test-eigen": [
+            ".data",
+            ".data.rel.ro",
+            ".eh_frame",
+            ".eh_frame_hdr",
+            ".gcc_except_table",
+            ".rela.dyn",
+            ".rodata",
+            ".text"
+          ],
+          "test/runtime/Debug/unit_tests_runtime": [
+            ".data",
+            ".data.rel.ro",
+            ".dynamic",
+            ".dynsym",
+            ".eh_frame",
+            ".eh_frame_hdr",
+            ".gcc_except_table",
+            ".got",
+            ".init",
+            ".plt",
+            ".plt.got",
+            ".plt.sec",
+            ".rela.dyn",
+            ".rela.plt",
+            ".rodata",
+            ".text"
+          ]
+        }
+      },
+      "47273627461-sections-20/next": {
+        "executables": 36,
+        "section_differences": {
+          ".data.rel.ro": 22,
+          ".debug_info": 22,
+          ".debug_line": 22,
+          ".debug_line_str": 22,
+          ".eh_frame": 22,
+          ".eh_frame_hdr": 22,
+          ".note.gnu.build-id": 22,
+          ".rela.dyn": 22,
+          ".rodata": 22,
+          ".symtab": 22,
+          ".text": 22,
+          ".gcc_except_table": 5,
+          ".data": 4,
+          ".dynamic": 2,
+          ".dynsym": 2,
+          ".got": 2,
+          ".init": 2,
+          ".plt": 2,
+          ".plt.got": 2,
+          ".plt.sec": 2,
+          ".rela.plt": 2
+        },
+        "loadable_differences_except_build_id": {
+          ".data.rel.ro": 22,
+          ".eh_frame": 22,
+          ".eh_frame_hdr": 22,
+          ".rela.dyn": 22,
+          ".rodata": 22,
+          ".text": 22,
+          ".gcc_except_table": 5,
+          ".data": 4,
+          ".dynamic": 2,
+          ".dynsym": 2,
+          ".got": 2,
+          ".init": 2,
+          ".plt": 2,
+          ".plt.got": 2,
+          ".plt.sec": 2,
+          ".rela.plt": 2
+        },
+        "affected": {
+          "example/Debug/final_glide_uncertainty-headers": [
+            ".data.rel.ro",
+            ".eh_frame",
+            ".eh_frame_hdr",
+            ".rela.dyn",
+            ".rodata",
+            ".text"
+          ],
+          "example/Debug/foot_pound_second-headers": [
+            ".data.rel.ro",
+            ".eh_frame",
+            ".eh_frame_hdr",
+            ".rela.dyn",
+            ".rodata",
+            ".text"
+          ],
+          "example/Debug/glide_computer-headers": [
+            ".data.rel.ro",
+            ".eh_frame",
+            ".eh_frame_hdr",
+            ".gcc_except_table",
+            ".rela.dyn",
+            ".rodata",
+            ".text"
+          ],
+          "example/Debug/hello_units-headers": [
+            ".data.rel.ro",
+            ".eh_frame",
+            ".eh_frame_hdr",
+            ".rela.dyn",
+            ".rodata",
+            ".text"
+          ],
+          "example/Debug/hw_voltage-headers": [
+            ".data.rel.ro",
+            ".eh_frame",
+            ".eh_frame_hdr",
+            ".rela.dyn",
+            ".rodata",
+            ".text"
+          ],
+          "example/Debug/linear_algebra-eigen-headers": [
+            ".data.rel.ro",
+            ".eh_frame",
+            ".eh_frame_hdr",
+            ".gcc_except_table",
+            ".rela.dyn",
+            ".rodata",
+            ".text"
+          ],
+          "example/Debug/si_constants-headers": [
+            ".data.rel.ro",
+            ".eh_frame",
+            ".eh_frame_hdr",
+            ".rela.dyn",
+            ".rodata",
+            ".text"
+          ],
+          "example/Debug/spectroscopy_units-headers": [
+            ".data.rel.ro",
+            ".eh_frame",
+            ".eh_frame_hdr",
+            ".rela.dyn",
+            ".rodata",
+            ".text"
+          ],
+          "example/Debug/storage_tank-headers": [
+            ".data.rel.ro",
+            ".eh_frame",
+            ".eh_frame_hdr",
+            ".rela.dyn",
+            ".rodata",
+            ".text"
+          ],
+          "example/Debug/unmanned_aerial_vehicle-headers": [
+            ".data.rel.ro",
+            ".eh_frame",
+            ".eh_frame_hdr",
+            ".rela.dyn",
+            ".rodata",
+            ".text"
+          ],
+          "example/Debug/weighing_the_earth-headers": [
+            ".data",
+            ".data.rel.ro",
+            ".dynamic",
+            ".dynsym",
+            ".eh_frame",
+            ".eh_frame_hdr",
+            ".got",
+            ".init",
+            ".plt",
+            ".plt.got",
+            ".plt.sec",
+            ".rela.dyn",
+            ".rela.plt",
+            ".rodata",
+            ".text"
+          ],
+          "example/kalman_filter/Debug/kalman_filter-example_1-headers": [
+            ".data.rel.ro",
+            ".eh_frame",
+            ".eh_frame_hdr",
+            ".rela.dyn",
+            ".rodata",
+            ".text"
+          ],
+          "example/kalman_filter/Debug/kalman_filter-example_2-headers": [
+            ".data.rel.ro",
+            ".eh_frame",
+            ".eh_frame_hdr",
+            ".rela.dyn",
+            ".rodata",
+            ".text"
+          ],
+          "example/kalman_filter/Debug/kalman_filter-example_3-headers": [
+            ".data.rel.ro",
+            ".eh_frame",
+            ".eh_frame_hdr",
+            ".rela.dyn",
+            ".rodata",
+            ".text"
+          ],
+          "example/kalman_filter/Debug/kalman_filter-example_4-headers": [
+            ".data.rel.ro",
+            ".eh_frame",
+            ".eh_frame_hdr",
+            ".rela.dyn",
+            ".rodata",
+            ".text"
+          ],
+          "example/kalman_filter/Debug/kalman_filter-example_5-headers": [
+            ".data.rel.ro",
+            ".eh_frame",
+            ".eh_frame_hdr",
+            ".rela.dyn",
+            ".rodata",
+            ".text"
+          ],
+          "example/kalman_filter/Debug/kalman_filter-example_6-headers": [
+            ".data.rel.ro",
+            ".eh_frame",
+            ".eh_frame_hdr",
+            ".rela.dyn",
+            ".rodata",
+            ".text"
+          ],
+          "example/kalman_filter/Debug/kalman_filter-example_7-headers": [
+            ".data.rel.ro",
+            ".eh_frame",
+            ".eh_frame_hdr",
+            ".rela.dyn",
+            ".rodata",
+            ".text"
+          ],
+          "example/kalman_filter/Debug/kalman_filter-example_8-headers": [
+            ".data.rel.ro",
+            ".eh_frame",
+            ".eh_frame_hdr",
+            ".rela.dyn",
+            ".rodata",
+            ".text"
+          ],
+          "test/runtime/Debug/linear_algebra_test-eigen": [
+            ".data",
+            ".data.rel.ro",
+            ".eh_frame",
+            ".eh_frame_hdr",
+            ".gcc_except_table",
+            ".rela.dyn",
+            ".rodata",
+            ".text"
+          ],
+          "test/runtime/Debug/polar_spherical_integration_test-eigen": [
+            ".data",
+            ".data.rel.ro",
+            ".eh_frame",
+            ".eh_frame_hdr",
+            ".gcc_except_table",
+            ".rela.dyn",
+            ".rodata",
+            ".text"
+          ],
+          "test/runtime/Debug/unit_tests_runtime": [
+            ".data",
+            ".data.rel.ro",
+            ".dynamic",
+            ".dynsym",
+            ".eh_frame",
+            ".eh_frame_hdr",
+            ".gcc_except_table",
+            ".got",
+            ".init",
+            ".plt",
+            ".plt.got",
+            ".plt.sec",
+            ".rela.dyn",
+            ".rela.plt",
+            ".rodata",
+            ".text"
+          ]
+        }
+      },
+      "47273627461-sections-23/seed": {
+        "executables": 36,
+        "section_differences": {
+          ".debug_info": 13,
+          ".debug_line": 22,
+          ".debug_line_str": 22,
+          ".note.gnu.build-id": 22,
+          ".data.rel.ro": 5,
+          ".eh_frame": 5,
+          ".eh_frame_hdr": 5,
+          ".rela.dyn": 5,
+          ".rodata": 5,
+          ".symtab": 5,
+          ".text": 5,
+          ".data": 3,
+          ".gcc_except_table": 3
+        },
+        "loadable_differences_except_build_id": {
+          ".data.rel.ro": 5,
+          ".eh_frame": 5,
+          ".eh_frame_hdr": 5,
+          ".rela.dyn": 5,
+          ".rodata": 5,
+          ".text": 5,
+          ".data": 3,
+          ".gcc_except_table": 3
+        },
+        "affected": {
+          "example/Debug/storage_tank-headers": [
+            ".data.rel.ro",
+            ".eh_frame",
+            ".eh_frame_hdr",
+            ".rela.dyn",
+            ".rodata",
+            ".text"
+          ],
+          "example/Debug/unmanned_aerial_vehicle-headers": [
+            ".data.rel.ro",
+            ".eh_frame",
+            ".eh_frame_hdr",
+            ".rela.dyn",
+            ".rodata",
+            ".text"
+          ],
+          "test/runtime/Debug/linear_algebra_test-eigen": [
+            ".data",
+            ".data.rel.ro",
+            ".eh_frame",
+            ".eh_frame_hdr",
+            ".gcc_except_table",
+            ".rela.dyn",
+            ".rodata",
+            ".text"
+          ],
+          "test/runtime/Debug/polar_spherical_integration_test-eigen": [
+            ".data",
+            ".data.rel.ro",
+            ".eh_frame",
+            ".eh_frame_hdr",
+            ".gcc_except_table",
+            ".rela.dyn",
+            ".rodata",
+            ".text"
+          ],
+          "test/runtime/Debug/unit_tests_runtime": [
+            ".data",
+            ".data.rel.ro",
+            ".eh_frame",
+            ".eh_frame_hdr",
+            ".gcc_except_table",
+            ".rela.dyn",
+            ".rodata",
+            ".text"
+          ]
+        }
+      },
+      "47273627461-sections-23/next": {
+        "executables": 36,
+        "section_differences": {
+          ".debug_info": 13,
+          ".debug_line": 22,
+          ".debug_line_str": 22,
+          ".note.gnu.build-id": 22,
+          ".data.rel.ro": 5,
+          ".eh_frame": 5,
+          ".eh_frame_hdr": 5,
+          ".rela.dyn": 5,
+          ".rodata": 5,
+          ".symtab": 5,
+          ".text": 5,
+          ".data": 3,
+          ".gcc_except_table": 3
+        },
+        "loadable_differences_except_build_id": {
+          ".data.rel.ro": 5,
+          ".eh_frame": 5,
+          ".eh_frame_hdr": 5,
+          ".rela.dyn": 5,
+          ".rodata": 5,
+          ".text": 5,
+          ".data": 3,
+          ".gcc_except_table": 3
+        },
+        "affected": {
+          "example/Debug/storage_tank-headers": [
+            ".data.rel.ro",
+            ".eh_frame",
+            ".eh_frame_hdr",
+            ".rela.dyn",
+            ".rodata",
+            ".text"
+          ],
+          "example/Debug/unmanned_aerial_vehicle-headers": [
+            ".data.rel.ro",
+            ".eh_frame",
+            ".eh_frame_hdr",
+            ".rela.dyn",
+            ".rodata",
+            ".text"
+          ],
+          "test/runtime/Debug/linear_algebra_test-eigen": [
+            ".data",
+            ".data.rel.ro",
+            ".eh_frame",
+            ".eh_frame_hdr",
+            ".gcc_except_table",
+            ".rela.dyn",
+            ".rodata",
+            ".text"
+          ],
+          "test/runtime/Debug/polar_spherical_integration_test-eigen": [
+            ".data",
+            ".data.rel.ro",
+            ".eh_frame",
+            ".eh_frame_hdr",
+            ".gcc_except_table",
+            ".rela.dyn",
+            ".rodata",
+            ".text"
+          ],
+          "test/runtime/Debug/unit_tests_runtime": [
+            ".data",
+            ".data.rel.ro",
+            ".eh_frame",
+            ".eh_frame_hdr",
+            ".gcc_except_table",
+            ".rela.dyn",
+            ".rodata",
+            ".text"
+          ]
+        }
+      }
+    },
     "curl": {
       "47274127803-curl-original/curl.elf/repeat": {
         "different_sections": [],
@@ -766,6 +1404,12 @@
       "title": "whole curl planned 2",
       "conclusion": "success"
     },
+    "47273627461": {
+      "url": "https://github.com/Thespica/mp-units-ci-cache-study-20261203/actions/runs/47273627461",
+      "harness_commit": "24e7ee14cb4dab44d6a41a2632c03424f3429211",
+      "title": "mp-units firmware and executable section audit",
+      "conclusion": "success"
+    },
     "47274087143": {
       "url": "https://github.com/Thespica/mp-units-ci-cache-study-20261203/actions/runs/47274087143",
       "harness_commit": "24e7ee14cb4dab44d6a41a2632c03424f3429211",
@@ -794,6 +1438,12 @@
       "url": "https://github.com/Thespica/mp-units-ci-cache-study-20261203/actions/runs/47275086248",
       "harness_commit": "091963dbb68110f7324b60194ee2378acff8a6df",
       "title": "Future use vs equal counts and bytes of eligible cache objects",
+      "conclusion": "success"
+    },
+    "47275230722": {
+      "url": "https://github.com/Thespica/mp-units-ci-cache-study-20261203/actions/runs/47275230722",
+      "harness_commit": "bd1ad9df16fb92f68e3f05a8c9732d31c907e59b",
+      "title": "Ubuntu distribution flags with native compiler path spellings",
       "conclusion": "success"
     },
     "47275417535": {
