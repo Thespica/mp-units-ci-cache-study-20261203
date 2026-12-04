@@ -1,0 +1,50 @@
+name: mp-units 50 MB retention on a test-only merge
+'on': workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  compare:
+    name: 50 MB ${{ matrix.sequence }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 43
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+        - sequence: stock
+        - sequence: protect
+        - sequence: stock protect
+        - sequence: protect stock
+    steps:
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        persist-credentials: false
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        repository: mpusz/mp-units
+        ref: af5f4736abcf3c4cba8b875203dc37271186ee56
+        fetch-depth: 4
+        path: src
+        persist-credentials: false
+    - name: Set up GCC 13, Ninja and Conan
+      run: 'sudo apt-get -qq update
+
+        sudo apt-get install -y ccache g++-13 ninja-build zstd
+
+        python3 -m venv "$RUNNER_TEMP/study-venv"
+
+        "$RUNNER_TEMP/study-venv/bin/pip" install ''conan==2.35.0''
+
+        echo "$RUNNER_TEMP/study-venv/bin" >> "$GITHUB_PATH"
+
+        CC=gcc-13 CXX=g++-13 "$RUNNER_TEMP/study-venv/bin/conan" profile detect --force
+
+        '
+    - name: Build both commits and test every variant
+      run: python3 iter2/mp_retention.py seed ${{ matrix.sequence }}
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      if: always()
+      with:
+        name: mp-retention-${{ strategy.job-index }}
+        path: mp-budget/results
+        retention-days: 7
