@@ -1,0 +1,123 @@
+name: wolfSSL PSK five-configuration cache comparison
+'on': workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  seed:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          path: harness
+          persist-credentials: false
+      - uses: actions/checkout@v5
+        with:
+          repository: wolfSSL/wolfssl
+          ref: dde6b7c76137d18ffb96a8a8f30dc1b62f3ff05a
+          path: study/src
+          persist-credentials: false
+      - name: Install build and test dependencies
+        shell: bash
+        run: |
+          if ! command -v ccache || ! command -v bwrap || ! command -v libtoolize; then
+            sudo apt-get -qq update
+            sudo apt-get -qy install autoconf automake libtool build-essential bubblewrap ccache
+          fi
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+          command -v bwrap
+          bwrap --unshare-net --dev-bind / / true
+          ccache --version | head -1
+          gcc --version | head -1
+          echo /usr/lib/ccache >> "$GITHUB_PATH"
+      - name: Reproduce upstream scheduled rebuild
+        run: python3 harness/iter2/ci.py seed
+      - uses: actions/cache/save@v5
+        with:
+          path: study/cache
+          key: wolf-psk-native-${{ github.run_id }}-${{ github.run_attempt }}
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: seed
+          path: study/results
+  compare:
+    needs: seed
+    name: ${{ matrix.pr }} ${{ matrix.first }} ${{ matrix.second }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {pr: pr1, ref: 8430c7f298d44ed23efb60ac4635fb8b240432e2, first: stock, second: bypass}
+          - {pr: pr1, ref: 8430c7f298d44ed23efb60ac4635fb8b240432e2, first: bypass, second: stock}
+          - {pr: pr1, ref: 8430c7f298d44ed23efb60ac4635fb8b240432e2, first: all, second: bypass}
+          - {pr: pr1, ref: 8430c7f298d44ed23efb60ac4635fb8b240432e2, first: stock, second: end}
+          - {pr: pr1, ref: 8430c7f298d44ed23efb60ac4635fb8b240432e2, first: bypass, second: end}
+          - {pr: pr2, ref: 0af88ae009a15e6c425f2068d478005433d6bc2e, first: stock, second: bypass}
+          - {pr: pr2, ref: 0af88ae009a15e6c425f2068d478005433d6bc2e, first: bypass, second: stock}
+          - {pr: pr2, ref: 0af88ae009a15e6c425f2068d478005433d6bc2e, first: all, second: bypass}
+          - {pr: pr2, ref: 0af88ae009a15e6c425f2068d478005433d6bc2e, first: stock, second: end}
+          - {pr: pr2, ref: 0af88ae009a15e6c425f2068d478005433d6bc2e, first: bypass, second: end}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          path: harness
+          persist-credentials: false
+      - uses: actions/checkout@v5
+        with:
+          repository: wolfSSL/wolfssl
+          ref: ${{ matrix.ref }}
+          path: study/src
+          persist-credentials: false
+      - name: Install build and test dependencies
+        shell: bash
+        run: |
+          if ! command -v ccache || ! command -v bwrap || ! command -v libtoolize; then
+            sudo apt-get -qq update
+            sudo apt-get -qy install autoconf automake libtool build-essential bubblewrap ccache
+          fi
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+          command -v bwrap
+          bwrap --unshare-net --dev-bind / / true
+          ccache --version | head -1
+          gcc --version | head -1
+          echo /usr/lib/ccache >> "$GITHUB_PATH"
+      - name: Reset worktree and cache for first arm
+        if: matrix.first != 'end'
+        run: python3 harness/iter2/ci.py prepare
+      - name: Restore scheduled seed for first arm
+        if: matrix.first != 'end'
+        uses: actions/cache/restore@v5
+        with:
+          path: study/cache
+          key: wolf-psk-native-${{ github.run_id }}-${{ github.run_attempt }}
+          fail-on-cache-miss: true
+      - name: Run five upstream configurations and tests for first arm
+        if: matrix.first != 'end'
+        run: python3 harness/iter2/ci.py build ${{ matrix.first }}
+      - name: Reset worktree and cache for second arm
+        if: matrix.second != 'end'
+        run: python3 harness/iter2/ci.py prepare
+      - name: Restore scheduled seed for second arm
+        if: matrix.second != 'end'
+        uses: actions/cache/restore@v5
+        with:
+          path: study/cache
+          key: wolf-psk-native-${{ github.run_id }}-${{ github.run_attempt }}
+          fail-on-cache-miss: true
+      - name: Run five upstream configurations and tests for second arm
+        if: matrix.second != 'end'
+        run: python3 harness/iter2/ci.py build ${{ matrix.second }}
+      - name: Compare all ELF binaries and static archives
+        run: python3 harness/iter2/ci.py audit ${{ matrix.first }} ${{ matrix.second }}
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: ${{ matrix.pr }}-${{ matrix.first }}-${{ matrix.second }}
+          path: |
+            study/results
+            study/src/build-*/make-check.log
+            study/src/build-*/test-suite.log
+
